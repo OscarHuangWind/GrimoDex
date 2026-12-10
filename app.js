@@ -54,13 +54,13 @@ let P = [];
 const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
 fit(); addEventListener('resize', fit);
 const spawn = (x, y, burst) => P.push({ x, y, vx: (Math.random() - .5) * (burst ? 6 : .3), vy: burst ? (Math.random() - .7) * 6 : -Math.random() * .5 - .15,
-  life: 1, decay: burst ? .012 + Math.random() * .02 : .002 + Math.random() * .003, r: Math.random() * 1.8 + .6, hue: 30 + Math.random() * 20 });
+  b: burst, life: 1, decay: burst ? .012 + Math.random() * .02 : .0007 + Math.random() * .0013, r: Math.random() * 1.8 + .6, hue: 30 + Math.random() * 20 });
 function burst(el) { const r = el.getBoundingClientRect(); for (let i = 0; i < 90; i++) spawn(r.left + r.width / 2, r.top + r.height / 2, true); }
 (function loop() {
-  if (P.length < 70 && Math.random() < .3) spawn(Math.random() * innerWidth, innerHeight + 10, false);
+  if (P.length < 110 && Math.random() < .3) spawn(Math.random() * innerWidth, innerHeight + 10, false);
   cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
   P = P.filter(p => (p.life -= p.decay) > 0);
-  for (const p of P) { p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy *= .985;
+  for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.b) { p.vx *= .985; p.vy *= .985; }
     cx.beginPath(); cx.fillStyle = `hsla(${p.hue},95%,65%,${p.life * .8})`; cx.shadowBlur = 8; cx.shadowColor = `hsla(${p.hue},95%,60%,1)`;
     cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
   requestAnimationFrame(loop);
