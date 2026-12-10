@@ -71,8 +71,8 @@ const SPELLS = [
   { id: '73', video: 'media/t73-eval.mp4', tac: 'media/t73-tacmap.mp4', hand: 'IIWA7 + Sharpa', crop: [0, 0, 0.5, 0.5],
     cap: '',
     instr: 'Right hand and left hand in turn assemble the green, red, blue, yellow puzzle pieces onto the fixed white puzzle piece in the center of the table, forming a rectangle.',
-    word: 'Labere', label: 'Join two pieces, then push the pair in', mark: '✓',
-    say: 'Labere! Put two pieces side by side just short of their slots, join them, then push the pair in together.',
+    word: 'Reparo', label: 'Join two pieces, then push the pair in', mark: '✓',
+    say: 'Reparo! Put two pieces side by side just short of their slots, join them, then push the pair in together.',
     trace: [
       ['say', 'hint from a person: set the piece down a little short, then slide it in along the tab'],
       ['cmd', 'put red and green on the table, 3.6 cm short of their slots'],
@@ -159,9 +159,9 @@ JIG.variants = [
 hold_above(piece, slot)
 lower(piece)   # lands on the neighbour's tab`,
     stats: [['0', 'pieces fitted'], ['14 / 14', 'turned tries blocked'], ['~250', 'tries over two sessions']] },
-  { word: 'Premo', label: 'Let go, then press with a fingertip', mark: '△', video: 'media/t73-press.mp4', crop: [0.03, 0.025, 0.61, 0.81],
+  { word: 'Expelliarmus', label: 'Let go, then press with a fingertip', mark: '△', video: 'media/t73-press.mp4', crop: [0.03, 0.025, 0.61, 0.81],
     cap: 'Recorded try (session 3): the red piece pressed into its slot',
-    say: 'Premo! Let go of the piece over its slot, then press it down with a fingertip.',
+    say: 'Expelliarmus! Let go of the piece over its slot, then press it down with a fingertip.',
     trace: [
       ['cmd', 'place the red piece over its slot and open the hand'],
       ['cmd', 'press on its top with one fingertip'],
