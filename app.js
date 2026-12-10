@@ -69,7 +69,7 @@ function burst(el) { const r = el.getBoundingClientRect(); for (let i = 0; i < 9
 /* ---------- cast a spell ---------- */
 const SPELLS = [
   { id: '73', video: 'media/t73-eval.mp4', tac: 'media/t73-tacmap.mp4', hand: 'IIWA7 + Sharpa', crop: [0, 0, 0.5, 0.5],
-    cap: 'Evaluation episode of the frozen program (development set, Cov. only condition): all four pieces in. Below it, the Sharpa hands\' fingertip TacMaps of the same steps.',
+    cap: '',
     instr: 'Right hand and left hand in turn assemble the green, red, blue, yellow puzzle pieces onto the fixed white puzzle piece in the center of the table, forming a rectangle.',
     word: 'Labere', label: 'Join two pieces, then push the pair in', mark: '✓',
     say: 'Labere! Put two pieces side by side just short of their slots, join them, then push the pair in together.',
