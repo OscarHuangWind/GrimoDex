@@ -115,12 +115,12 @@
     <div class="scholar"><img src="img/margin-scholar.jpg" alt="Pencil sketch of a faceless robed figure holding a wand" loading="lazy"><i class="pencil" aria-hidden="true"></i><i class="wand-tip" aria-hidden="true"></i></div>
     <p class="kicker">Key insights</p>
     <h2>Notes from the Margins</h2>
-    <p class="sub"><em>Four key insights from the agents' exploration records.</em> Why does code-as-policy succeed on some tasks and stall on others? We trace each result back to the trials and revisions that shaped the program, and state what we found as four testable hypotheses.</p>
+    <p class="sub"><em>Four key insights from the agents' exploration records.</em> Why does code-as-policy succeed on some tasks and stall on others? We trace each result back to the trials and revisions that shaped the program, and state what we found as four key insights.</p>
   </div>
   <div class="ins-grid">
 
     <article class="ins reveal" id="h1">
-      <header><span class="hn">H1</span><h3>Knowledge and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
+      <header><span class="hn">I1</span><h3>Knowledge and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
       <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, one development session with and one without the physical layer:</p>
       <div class="seg" id="h1Seg"><button class="on" data-k="1">With physical layer</button><button data-k="0">Without</button></div>
@@ -133,7 +133,7 @@
     </article>
 
     <article class="ins reveal" id="h2">
-      <header><span class="hn">H2</span><h3>Grasp stability depends on the load path; verification needs touch and knowledge of the hand.</h3></header>
+      <header><span class="hn">I2</span><h3>Grasp stability depends on the load path; verification needs touch and knowledge of the hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not touch says it is held, but thumb alone? it slips. share the load"><span class="old">touch says it is held</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">thumb alone? it slips. share the load</span></p>
       <p>Under position control, whether a grasp holds depends on which joints carry the load, and touch alone cannot confirm it, so the programs check joints and hand geometry as well. Hammer task, one development evaluation, the same hook grasp:</p>
       <div class="seg" id="h2Seg"><button class="on" data-k="0">Load on the thumb only</button><button data-k="1">Ring finger shares it</button></div>
@@ -147,7 +147,7 @@
     </article>
 
     <article class="ins reveal" id="h3">
-      <header><span class="hn">H3</span><h3>Environmental contact reduces reliance on a secure grasp.</h3></header>
+      <header><span class="hn">I3</span><h3>Environmental contact reduces reliance on a secure grasp.</h3></header>
       <p class="mnote" aria-label="Margin note: not grip it tight and carry it, but let the hinge or the table carry it"><span class="old">grip it tight and carry it</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let the hinge or the table carry it</span></p>
       <p>A surface can bear an object's weight while it is repositioned and a hinge can fix its path, so the hand can defer the grasp or skip it altogether. Seen in at least twelve tasks; pick one:</p>
       <div class="h3-chips" id="h3Chips"></div>
@@ -156,7 +156,7 @@
     </article>
 
     <article class="ins reveal" id="h4">
-      <header><span class="hn">H4</span><h3>Exploration can stall on untested priors.</h3></header>
+      <header><span class="hn">I4</span><h3>Exploration can stall on untested priors.</h3></header>
       <p class="mnote" aria-label="Margin note: not hold the piece while it goes in, but let go, push it in with the fingertips"><span class="old">hold the piece while it goes in</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let go, push it in with the fingertips</span></p>
       <p>An untested assumption narrows what the agent tries. A brief hint can reopen the search, and the agent then finds a strategy the hint itself did not contain. Jigsaw assembly, drag through it:</p>
       <input type="range" id="h4Range" min="0" max="3" step="1" value="0" aria-label="Jigsaw timeline">
@@ -166,7 +166,7 @@
     </article>
 
   </div>
-  <p class="fine">Evidence from the development records, as given in the paper; controlled experiments will test each hypothesis quantitatively. All in the Bench2Dex simulator.</p>
+  <p class="fine">Evidence from the development records, as given in the paper; controlled experiments will test each insight quantitatively. All in the Bench2Dex simulator.</p>
 </section>
 
 <!-- 4. HOW IT WORKS -->
