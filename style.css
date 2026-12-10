@@ -231,7 +231,7 @@ footer{position:relative;z-index:2;text-align:center;padding:60px 20px 50px;bord
   .lrow{grid-template-columns:22px 120px 1fr 50px;font-size:12.5px}
   .term-body{height:230px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span,.tagline,.cta,.stats,.grimoire{opacity:1!important;clip-path:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span,.tagline,.authors,.cta,.stats,.grimoire{opacity:1!important;clip-path:none!important}}
 
 /* jigsaw incantations */
 .variants{margin:-6px 0 22px}
@@ -436,3 +436,7 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .tac-box video{display:block;width:100%;aspect-ratio:664/262;border-radius:6px;background:#0e0a10}
 .tac-scale{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--dim)}
 .tac-scale i{flex:0 1 160px;height:6px;border-radius:6px;background:linear-gradient(90deg,#30123b,#4686fb,#1be5b5,#a4fc3c,#fbb938,#e4460a,#7a0403)}
+
+/* author list under the tagline */
+.authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:-12px auto 28px;font-size:clamp(15px,1.6vw,17px);color:var(--ink);opacity:0;animation:fadein 1s 1.3s forwards}
+.authors sup{color:var(--gold);font-size:.68em;margin-left:2px}
