@@ -441,10 +441,10 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:-12px auto 6px;font-size:clamp(15px,1.6vw,17px);color:var(--ink);opacity:0;animation:fadein 1s 1.3s forwards}
 .authors sup{color:var(--gold);font-size:.68em;margin-left:2px}
 .affil{margin:0 auto 12px;font-size:14px;color:var(--dim);letter-spacing:.04em;opacity:0;animation:fadein 1s 1.4s forwards}
-.affil-logos{display:flex;justify-content:center;align-items:center;gap:30px;margin:0 auto 28px;opacity:0;animation:fadein 1s 1.5s forwards}
+.affil-logos{display:flex;justify-content:center;align-items:center;gap:26px;margin:0 auto 28px;opacity:0;animation:fadein 1s 1.5s forwards}
 .affil-logos a{display:flex;align-items:center;height:44px;opacity:.9;transition:opacity .2s}
 .affil-logos a:hover{opacity:1}
 .affil-logos img{display:block;width:auto}
 .affil-logos a:first-child img{filter:brightness(0) invert(1)}
 .affil-logos a:first-child img{height:18px}
-.affil-logos a:last-child img{height:36px}
+.affil-logos a:last-child img{height:40px}
