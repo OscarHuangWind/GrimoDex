@@ -231,7 +231,7 @@ footer{position:relative;z-index:2;text-align:center;padding:60px 20px 50px;bord
   .lrow{grid-template-columns:22px 120px 1fr 50px;font-size:12.5px}
   .term-body{height:230px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span,.tagline,.authors,.affil,.affil-logos,.cta,.stats,.grimoire{opacity:1!important;clip-path:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span,.tagline,.authors,.affil,.roles,.affil-logos,.cta,.stats,.grimoire{opacity:1!important;clip-path:none!important}}
 
 /* jigsaw incantations */
 .variants{margin:-6px 0 22px}
@@ -440,7 +440,7 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 /* author list under the tagline */
 .authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:-12px auto 6px;font-size:clamp(15px,1.6vw,17px);color:var(--ink);opacity:0;animation:fadein 1s 1.3s forwards}
 .authors sup{color:var(--gold);font-size:.68em;margin-left:2px}
-.affil{margin:0 auto 12px;font-size:14px;color:var(--dim);letter-spacing:.04em;opacity:0;animation:fadein 1s 1.4s forwards}
+.affil{margin:0 auto 4px;font-size:14px;color:var(--dim);letter-spacing:.04em;opacity:0;animation:fadein 1s 1.4s forwards}
 .affil-logos{display:flex;justify-content:center;align-items:center;gap:26px;margin:0 auto 28px;opacity:0;animation:fadein 1s 1.5s forwards}
 .affil-logos a{display:flex;align-items:center;height:44px;opacity:.9;transition:opacity .2s}
 .affil-logos a:hover{opacity:1}
@@ -453,3 +453,4 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .affil-logos::before{margin-right:44px}
 .affil-logos::after{margin-left:44px;animation-delay:1.2s}
 .affil sup{color:var(--gold);font-size:.7em;margin-right:2px}
+.roles{margin:0 auto 12px;font-size:12.5px;color:var(--dim);opacity:0;animation:fadein 1s 1.45s forwards}
