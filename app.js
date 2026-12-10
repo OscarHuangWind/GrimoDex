@@ -368,8 +368,6 @@ const closeLB = () => { $('#lightbox').classList.remove('open'); $('#lbVideo').p
 $('#lbClose').onclick = closeLB; $('#lightbox').onclick = e => e.target.id === 'lightbox' && closeLB();
 addEventListener('keydown', e => e.key === 'Escape' && closeLB());
 
-/* ---------- bibtex ---------- */
-$('#copyBib').onclick = () => navigator.clipboard.writeText($('#bibtex').textContent).then(() => { $('#copyBib').textContent = 'Copied ✓'; setTimeout(() => $('#copyBib').textContent = 'Copy', 1600); });
 
 /* ---------- what decides the reach: the paper's four hypotheses ---------- */
 {
