@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrimoDex · Coding agents that teach dexterous hands</title>
+<meta name="claude:search" content="A dark, cinematic project page for the GrimoDex research paper on coding agents that write dexterous robot-hand programs in simulation. Visitors pick a task instruction and watch an agent's exploration log, the program it wrote and the simulated result, scroll through the framework, switch between robot hands, and explore an animated benchmark leaderboard and a video gallery. A spellbook-themed academic project homepage.">
+<meta name="description" content="GrimoDex: coding agents explore a simulator and write standalone programs for dexterous bimanual manipulation across 12 arm-hand configurations. #1 on Bench2Dex.">
+<meta property="og:title" content="GrimoDex · Coding agents that teach dexterous hands">
+<meta property="og:description" content="No demonstrations. No model at test time. 80.3% success on all 26 Bench2Dex tasks, #1 on the leaderboard.">
+<meta property="og:image" content="img/framework.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+<div id="intro" aria-hidden="true"><canvas></canvas><button class="intro-skip" type="button">Skip intro</button></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <a class="brand" href="#top"><span class="brand-mark">✦</span> GrimoDex</a><a class="org" href="#top" aria-label="Sharpa"><img src="img/sharpa.png" alt="Sharpa"></a>
+  <div class="links">
+    <a href="#cast">Cast a spell</a>
+    <a href="#reach">Insights</a>
+    <a href="#how">How it works</a>
+    <a href="#hands">Hands</a>
+    <a href="#results">Results</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#cite" class="pill">Paper</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<header id="top" class="hero">
+  <video class="hero-bg" src="media/t32.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <img class="grimoire" src="img/grimoire.png" alt="">
+    <h1 class="title"><span class="t-grimo">Grimo</span><span class="t-cast">Dex</span><span class="wand-sweep"></span></h1>
+    <p class="tagline"><span class="tag-main">Study the physical facts. Practise through exploration. Leave behind a <em>spell</em>.</span><span class="tag-sub">Exploring how far coding agents can reach in dexterous manipulation</span></p>
+    <div class="cta">
+      <span class="btn primary review" title="The paper is under review"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M8 12h8M8 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Paper <small>Under Review</small></span><span class="btn soon" aria-disabled="true" title="arXiv: coming soon"><b class="arxiv">ar<i>X</i>iv</b> <small>Coming Soon</small></span>
+      <a class="btn ghost" href="#cast">✦ Cast a spell</a>
+      <span class="btn soon" aria-disabled="true" title="Real-world demo: coming soon">🦾 Real World Demo <small>Coming Soon</small></span>
+    </div>
+    <div class="stats">
+      <div><b data-count="80.3" data-suffix="%">0</b><span>success rate,<br>all 26 tasks</span></div>
+      <div><b data-count="86.4">0</b><span>Bench2Dex score<br>#1 of 19 entries</span></div>
+      <div><b data-count="12">0</b><span>arm–hand<br>configurations</span></div>
+      <div><b data-count="0">0</b><span>demonstrations or<br>models at test time</span></div>
+    </div>
+    <p class="sim-note">All results in the Bench2Dex simulator. Clip: IIWA7 + Sharpa, Baking Tray Prep, official evaluation. <button class="replay-intro" type="button" onclick="replayIntro()">↺ Replay intro</button></p>
+  </div>
+  <a class="scroll-hint" href="#tldr">scroll</a>
+</header>
+
+<!-- 2. TL;DR -->
+<section id="tldr" class="section narrow reveal">
+  <p class="kicker">The idea in one breath</p>
+  <h2>A spellbook for cross-embodiment dexterous manipulation</h2>
+  <p class="lead">A grimoire holds spells someone worked out once so anyone can cast them later. GrimoDex gives Claude Code agents a
+    grimoire of <b>physical facts</b> about each hand, lets them <b>practise through exploration</b> until a task works, and keeps the result
+    as a <b>frozen program</b>. At test time there is no agent, no language model and no trained network: just the spell.</p>
+  <div class="trio">
+    <div class="card glow"><div class="ico">📖</div><h3>Read the grimoire</h3><p>Joint limits, opposable finger pairs, aperture ranges and a shared vocabulary of gestures, computed from each robot's model.</p></div>
+    <div class="card glow"><div class="ico">🔁</div><h3>Practise the spell</h3><p>Explorers try grasps, watch what slips, and revise, seeing only what a real robot could sense.</p></div>
+    <div class="card glow"><div class="ico">✨</div><h3>Cast without the wizard</h3><p>The finished program runs alone. What it learned goes into a shared handbook the next task reads.</p></div>
+  </div>
+</section>
+
+<!-- 3. CAST A SPELL -->
+<section id="cast" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">Interactive</p>
+    <h2>Say the incantation. Watch the cast.</h2>
+    <p class="sub">Pick a task instruction. Replay how the agent explored it, the program it left behind, and that program running in simulation.</p>
+  </div>
+  <div class="spells" id="spellPicker"></div>
+  <div class="variants" id="variants" hidden></div>
+  <div class="altar reveal">
+    <div class="altar-left">
+      <div class="stages" id="stages">
+        <span data-s="0">Incantation</span><i></i><span data-s="1">Exploration</span><i></i><span data-s="2">Program</span><i></i><span data-s="3">Cast</span>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar"><span></span><span></span><span></span><em id="termTitle">explorer</em></div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+      <div class="code" id="code">
+        <div class="term-bar"><span></span><span></span><span></span><em>controller.py · simplified excerpt</em></div>
+        <pre id="codeBody"></pre>
+      </div>
+    </div>
+    <div class="altar-right">
+      <div class="stage-video" id="stageVideo">
+        <video id="castVideo" muted playsinline preload="metadata"></video>
+        <div class="circle" id="circle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/><path d="M100 8 L180 146 L20 146 Z"/><path d="M100 192 L20 54 L180 54 Z"/></svg></div>
+        <div class="video-wait" id="videoWait">the program will run here</div>
+      </div>
+      <div class="tac" id="tacPanel" hidden>
+        <div class="tac-head"><b>Visuo-tactile map</b><span>pad depth on all ten fingertips, frame by frame with the video</span></div>
+        <div class="tac-body"><div class="tac-rows"><span>Right</span><span>Left</span></div><div class="tac-box"><div class="tac-cols"><span>Thumb</span><span>Index</span><span>Middle</span><span>Ring</span><span>Little</span></div><video id="tacVideo" muted playsinline preload="auto"></video></div></div>
+        <div class="tac-scale"><span>no contact</span><i></i><span>deepest press</span></div>
+      </div>
+      <p class="fine" id="vcap" style="margin:8px 0 0"></p>
+      <div class="spell-stats" id="spellStats"></div>
+      <div class="spell-ctl"><button id="skipBtn" class="btn small">Skip to cast ⏭</button><button id="replayBtn" class="btn small ghost">Replay ↺</button></div>
+    </div>
+  </div>
+  <p class="fine">Exploration lines are condensed from the agents' development records; numbers are as recorded. Each video's source is named under it.</p>
+</section>
+
+<!-- 4b. WHAT DECIDES THE REACH: the paper's four hypotheses -->
+<section id="reach" class="section">
+  <div class="sec-head reveal reach-head">
+    <div class="scholar"><img src="img/margin-scholar.jpg" alt="Pencil sketch of a faceless robed figure holding a wand" loading="lazy"><i class="pencil" aria-hidden="true"></i><i class="wand-tip" aria-hidden="true"></i></div>
+    <p class="kicker">Key insights</p>
+    <h2>Notes from the Margins</h2>
+    <p class="sub"><em>Four key insights from the agents' exploration records.</em> Why does code-as-policy succeed on some tasks and stall on others? We trace each result back to the trials and revisions that shaped the program, and state what we found as four testable hypotheses.</p>
+  </div>
+  <div class="ins-grid">
+
+    <article class="ins reveal" id="h1">
+      <header><span class="hn">H1</span><h3>Knowledge and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
+      <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
+      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, one development session with and one without the physical layer:</p>
+      <div class="seg" id="h1Seg"><button class="on" data-k="1">With physical layer</button><button data-k="0">Without</button></div>
+      <div class="bars" id="h1Bars"></div>
+      <ul class="carry">
+        <li class="yes"><b>Carries over</b>a joint-triggered stop first developed for canned-food arrangement, later used on five other tasks, each with a different hand</li>
+        <li class="yes"><b>Carries over</b>a handbook entry on measuring the table surface, put into practice on three tasks across three hands</li>
+        <li class="no"><b>Re-explored</b>no grasp developed for one hand was reused on another</li>
+      </ul>
+    </article>
+
+    <article class="ins reveal" id="h2">
+      <header><span class="hn">H2</span><h3>Grasp stability depends on the load path; verification needs touch and knowledge of the hand.</h3></header>
+      <p class="mnote" aria-label="Margin note: not touch says it is held, but thumb alone? it slips. share the load"><span class="old">touch says it is held</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">thumb alone? it slips. share the load</span></p>
+      <p>Under position control, whether a grasp holds depends on which joints carry the load, and touch alone cannot confirm it, so the programs check joints and hand geometry as well. Hammer task, one development evaluation, the same hook grasp:</p>
+      <div class="seg" id="h2Seg"><button class="on" data-k="0">Load on the thumb only</button><button data-k="1">Ring finger shares it</button></div>
+      <div class="seg sm" id="h2When"><button class="on" data-w="lift">After the lift</button><button data-w="strike">After the strike</button></div>
+      <div class="h2-body">
+        <div><div class="fload" id="h2Load"></div><p class="axis-lbl">joint lag (rad): a proxy for load, not a force</p><p class="fine" id="h2Note"></p></div>
+        <div><div class="dots" id="h2Dots"></div><p class="big" id="h2Out"></p></div>
+      </div>
+      <p class="fine">Joint lag: how far each finger sits short of its command. Every finger joint of this hand is the same spring, so a larger lag means the finger carries more load; it is not a measured force. One development episode per grip, same scene.</p>
+      <p class="mini">After the explorer changed the thumb's pre-shape, <b>none of 215</b> grips in the final evaluation were thumb-loaded, and the hammer came loose in <b>4 of 192</b> episodes. Of the <b>nine</b> policies that verify a grasp by touch, <b>none</b> accepts fingertip contact alone: the jigsaw policy also rejects a grasp whose thumb-to-ring span is too narrow for the piece.</p>
+    </article>
+
+    <article class="ins reveal" id="h3">
+      <header><span class="hn">H3</span><h3>Environmental contact reduces reliance on a secure grasp.</h3></header>
+      <p class="mnote" aria-label="Margin note: not grip it tight and carry it, but let the hinge or the table carry it"><span class="old">grip it tight and carry it</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let the hinge or the table carry it</span></p>
+      <p>A surface can bear an object's weight while it is repositioned and a hinge can fix its path, so the hand can defer the grasp or skip it altogether. Seen in at least twelve tasks; pick one:</p>
+      <div class="h3-chips" id="h3Chips"></div>
+      <div class="h3-media" id="h3Media"><video muted loop playsinline preload="metadata"></video><span class="badge" id="h3Badge"></span></div>
+      <p class="fine" id="h3Cap"></p>
+    </article>
+
+    <article class="ins reveal" id="h4">
+      <header><span class="hn">H4</span><h3>Exploration can stall on untested priors.</h3></header>
+      <p class="mnote" aria-label="Margin note: not hold the piece while it goes in, but let go, push it in with the fingertips"><span class="old">hold the piece while it goes in</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let go, push it in with the fingertips</span></p>
+      <p>An untested assumption narrows what the agent tries. A brief hint can reopen the search, and the agent then finds a strategy the hint itself did not contain. Jigsaw assembly, drag through it:</p>
+      <input type="range" id="h4Range" min="0" max="3" step="1" value="0" aria-label="Jigsaw timeline">
+      <ol class="h4-steps" id="h4Steps"></ol>
+      <svg id="h4Chart" viewBox="0 0 400 150" aria-hidden="true"></svg>
+      <p class="fine">Exploration success by session, then the official success rate on Jigsaw Puzzle Assembly; best other method 9.0%. <a href="#cast" id="h4Cast">Cast the jigsaw spells ↑</a></p>
+    </article>
+
+  </div>
+  <p class="fine">Evidence from the development records, as given in the paper; controlled experiments will test each hypothesis quantitatively. All in the Bench2Dex simulator.</p>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">How it works</p>
+    <h2>Six parts, one loop</h2>
+  </div>
+  <div class="scrolly">
+    <div class="sticky">
+      <div class="fw" id="fw">
+        <img src="img/framework.png" alt="GrimoDex framework">
+        <div class="hl" id="hl"></div>
+        <div class="fw-label" id="fwLabel"></div>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step" data-r="706,0,708,592"><span class="tag">b</span><h3>Physical layer</h3><p>For every one of 6 arms and 12 hands, facts read straight from the robot model: joint limits, which fingers oppose, how far they open, where the tactile pads are. Plus five gestures every hand shares: <code>open</code>, <code>power</code>, <code>pinch</code>, stop on contact, fingertip query.</p></div>
+      <div class="step" data-r="0,0,672,1302"><span class="tag">a</span><h3>Agentic exploration</h3><p>An explorer and its sub-explorers run trials in parallel simulator environments. An <b>information boundary</b> keeps them honest: RGB-D, touch and joint readings only, never the simulator's object poses. Each round they freeze a program and verify it.</p></div>
+      <div class="step" data-r="706,690,708,400"><span class="tag">c</span><h3>Primitive library</h3><p>Robot-agnostic tools for perception, collision-free planning and control. <code>choreography</code> lets two arms and two hands move together in one plan.</p></div>
+      <div class="step" data-r="706,1115,1358,187"><span class="tag">d</span><h3>Agentic distillation</h3><p>A lead, an implementer and a reviewer agent sort what explorers learned: task-specific skills stay with the task, general ones enter a shared handbook, reusable code joins the library.</p></div>
+      <div class="step" data-r="1448,0,616,382"><span class="tag">e</span><h3>Code as policy</h3><p>The result is a standalone <code>controller.py</code>. Every line can be traced to what it inherited, what the agent discovered, and what it measures at run time.</p></div>
+      <div class="step" data-r="1448,405,616,688"><span class="tag">f</span><h3>Cross-embodiment</h3><p>Freeze, rehearse, evaluate: the same loop serves twelve arm–hand pairs. No agent and no trained policy at test time.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 5. HANDS -->
+<section id="hands" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">Cross-embodiment</p>
+    <h2>One vocabulary, many hands</h2>
+    <p class="sub">The agent is told what each hand can do, then works out how to use it. Switch hands to see its tasks and results.</p>
+  </div>
+  <div class="hand-tabs" id="handTabs"></div>
+  <div class="hand-view reveal" id="handView">
+    <div class="hand-media" id="handMedia"></div>
+    <div class="hand-info" id="handInfo"></div>
+  </div>
+  <p class="fine" style="margin-top:34px">All 12 arm–hand pairs in Bench2Dex · GrimoDex mean official success rate</p>
+  <div class="emb-grid" id="embGrid"></div>
+</section>
+
+<!-- 6. RESULTS -->
+<section id="results" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">Results</p>
+    <h2>#1 on Bench2Dex</h2>
+    <p class="sub">26 contact-rich bimanual tasks, 4 conditions × 50 episodes each. Leaderboard as read on 8 Dec 2026.</p>
+  </div>
+  <div class="lb-ctl">
+    <div class="seg" id="metricSeg">
+      <button data-m="score" class="on">Score</button><button data-m="sr">Success rate</button><button data-m="lscr">Stage completion</button>
+    </div>
+    <div class="seg" id="chanSeg">
+      <button data-c="-1" class="on">All conditions</button><button data-c="0">None</button><button data-c="1">Equi.</button><button data-c="2">Inv.</button><button data-c="3">Full</button>
+    </div>
+    <select id="taskSel"><option value="">All 26 tasks</option></select>
+  </div>
+  <div class="lb" id="lb"></div>
+  <div class="legend" id="legend"></div>
+  <div class="robust reveal">
+    <div>
+      <h3>Steady under perturbation</h3>
+      <p>Programs measure their scene anew every episode, so changing object pose, table height or visuals barely moves them. Trained policies lose most when geometry changes (Equi.).</p>
+    </div>
+    <svg id="robustChart" viewBox="0 0 520 220"></svg>
+  </div>
+</section>
+
+<!-- 7. GALLERY -->
+<section id="gallery" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">Gallery</p>
+    <h2>Spells in action</h2>
+    <p class="sub">Hover to play, click to enlarge. Every clip is a frozen program in the Bench2Dex simulator.</p>
+  </div>
+  <div class="filters" id="galFilters"></div>
+  <div class="masonry" id="masonry"></div>
+</section>
+
+<!-- 8. CITE -->
+<section id="cite" class="section narrow">
+  <div class="sec-head reveal">
+    <p class="kicker">Read more</p>
+    <h2>Paper and citation</h2>
+  </div>
+  <div class="cta center">
+    <span class="btn primary review" title="The paper is under review"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M8 12h8M8 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Paper <small>Under Review</small></span><span class="btn soon" aria-disabled="true" title="arXiv: coming soon"><b class="arxiv">ar<i>X</i>iv</b> <small>Coming Soon</small></span><a class="btn" href="https://bench2dex.github.io/Bench2Dex-Leaderboard/">Bench2Dex leaderboard ↗</a>
+  </div>
+  <div class="bib">
+    <button id="copyBib" class="btn small">Copy</button>
+<pre id="bibtex">@article{grimodex2026,
+  title   = {GrimoDex: Agentic Code-as-Policy for
+             Cross-Embodiment Dexterous Manipulation},
+  author  = {TBD},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <img src="img/grimoire.png" alt="" class="foot-book">
+  <p class="foot-org"><img src="img/sharpa.png" alt="Sharpa"></p>
+  <p>GrimoDex · Sharpa</p>
+  <p class="fine">All experiments are in simulation (Bench2Dex on Isaac Sim). Leaderboard numbers from the public Bench2Dex leaderboard, read 2026-12-08.</p>
+</footer>
+
+<div class="lightbox" id="lightbox"><video id="lbVideo" controls playsinline></video><p id="lbCap"></p><button id="lbClose">✕</button></div>
+
+<script src="data.js"></script>
+<script src="intro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
