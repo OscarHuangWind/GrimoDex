@@ -351,7 +351,7 @@ function drawRobust() {
 
 /* ---------- gallery ---------- */
 const CLIPS = [
-  ['76', 't76', 'None'], ['32', 't32b', 'Full'], ['12', 't12', 'None'], ['43', 't43', 'Inv.'], ['34', 't34', 'None'], ['26', 't26', 'Inv.'],
+  ['76', 't76', 'None'], ['12', 't12', 'None'], ['43', 't43', 'Inv.'], ['34', 't34', 'None'], ['26', 't26', 'Inv.'],
   ['21', 't21', 'Inv.'], ['07', 't07', 'None'], ['42', 't42', 'Inv.'], ['60', 't60', 'None'], ['27', 't27', 'Equi.'], ['73', 't73', 'exploration'], ['64', 't64', 'None'], ['79', 't79', 'None'], ['03', 't03', 'None'], ['32', 't32', 'None'],
 ];
 const hands = ['All', ...new Set(CLIPS.map(c => TASK[c[0]].emb.split(' + ')[1]))];
