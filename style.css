@@ -448,3 +448,7 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .affil-logos a:first-child img{filter:brightness(0) invert(1)}
 .affil-logos a:first-child img{height:18px}
 .affil-logos a:last-child img{height:40px}
+/* a gold star either side of the logos, twinkling in place */
+.affil-logos::before,.affil-logos::after{content:"";width:6px;height:6px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 3px rgba(255,210,122,.75),0 0 22px 6px rgba(245,184,75,.3);animation:twinkle 2.4s ease-in-out infinite}
+.affil-logos::before{margin-right:44px}
+.affil-logos::after{margin-left:44px;animation-delay:1.2s}
