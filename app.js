@@ -530,14 +530,22 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
   };
   const go = (to) => {
     if (busy || to === k || to < 0 || to >= P.length) return;
-    busy = true; book.classList.remove('written');
+    busy = true; book.classList.remove('written'); cast();
     const land = () => { k = to; fill(); busy = false; };
     if (to === k + 1 && k >= 0) setTimeout(() => playTo(TURN[k], REST[to], land), 250);
     else setTimeout(() => { v.currentTime = REST[to]; land(); }, 300);
   };
   const load = () => { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = 'media/grimoire-1920.mp4'; v.load(); } };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '900px 0px' }).observe(book);
-  const open = () => { busy = true; load(); playTo(1.15, REST[0], () => { k = 0; fill(); busy = false; }); };
+  const cast = () => { const tip = $('.reach-head .wand-tip'); if (!tip || !tip.offsetParent) return;
+    tip.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(3.2)', opacity: 1, offset: .3 }, { transform: 'scale(1)', opacity: 1 }], { duration: 900, easing: 'ease-out' }); burst(tip);
+    const a = tip.getBoundingClientRect(), b = book.getBoundingClientRect(), bolt = document.createElement('i');
+    bolt.className = 'tip-bolt'; document.body.appendChild(bolt);
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width * .6, y1 = b.top + b.height * .5, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 60;
+    bolt.animate(Array.from({ length: 13 }, (_, i) => { const t = i / 12, u = 1 - t;
+      return { transform: `translate(${u * u * x0 + 2 * u * t * mx + t * t * x1}px,${u * u * y0 + 2 * u * t * my + t * t * y1}px)`, opacity: i === 12 ? 0 : 1 }; }),
+      { duration: 600, easing: 'ease-in' }).onfinish = () => bolt.remove(); };
+  const open = () => { busy = true; load(); cast(); playTo(1.15, REST[0], () => { k = 0; fill(); busy = false; }); };
   $('#bOpen').onclick = () => { if (k < 0 && !busy) { book.classList.add('opened'); open(); } };
   $('#bNext').onclick = () => k < 0 ? $('#bOpen').click() : go(k + 1); $('#bPrev').onclick = () => go(k - 1);
   dots.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (k < 0) $('#bOpen').click(); else go(+b.dataset.i); };
