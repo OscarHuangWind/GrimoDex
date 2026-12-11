@@ -550,3 +550,48 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
   $('#bNext').onclick = () => k < 0 ? $('#bOpen').click() : go(k + 1); $('#bPrev').onclick = () => go(k - 1);
   dots.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (k < 0) $('#bOpen').click(); else go(+b.dataset.i); };
 }
+
+/* ---------- fire magic: a fireball leaps from the candle in the closed grimoire, and the scholar is burned onto the page from the feet up ---------- */
+{
+  const head = $('.reach-head'), box = $('.reach-head .scholar'), book = $('#book');
+  const appear = () => box.classList.add('appear');
+  if (head && box && book && matchMedia('(prefers-reduced-motion: reduce)').matches) appear();
+  else if (head && box && book) {
+    const go = () => {
+      const hr = head.getBoundingClientRect(), sr = box.getBoundingClientRect(), br = book.getBoundingClientRect();
+      const bw = sr.width, bh = Math.max(sr.height, bw * 746 / 527);
+      const side = sr.right < br.left + 20; // wide screens: the scholar stands left of the book
+      const tx = sr.left + bw * .5, ty = sr.top + bh * .55;
+      const star = book.querySelector('#bOpen span'), st = star && star.offsetParent ? star.getBoundingClientRect() : null; // the ✦ on Open the Grimoire
+      const sx = st ? st.left + st.width / 2 : tx - bw * .9, sy = st ? st.top + st.height / 2 : ty - bh * .7;
+      const L = Math.min(sr.left - bw * .4, sx) - 30, R = Math.max(sr.right + bw * .4, sx) + 30, T = Math.min(sr.top - bh * .3, Math.min(sy, ty) - bh * .62) - 40, B = sr.top + bh * 1.15;
+      const c = document.createElement('canvas'); document.body.appendChild(c);
+      const W = c.width = R - L, H = c.height = B - T, g = c.getContext('2d');
+      Object.assign(c.style, { position: 'absolute', pointerEvents: 'none', zIndex: 50, left: L + scrollX + 'px', top: T + scrollY + 'px', width: W + 'px', height: H + 'px' });
+      const pen = box.querySelector('.pencil'), F = [];
+      const add = (x, y, vx, vy, life, size, hot) => F.push({ x, y, vx, vy, life, max: life, size, hot });
+      const x0 = sx - L, y0 = sy - T, x1 = tx - L, y1 = ty - T, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - bh * 1.1;
+      const t0 = performance.now(), FLY = 1600, END = 4900; let last = t0, landed = false;
+      const frame = now => { const t = now - t0, dt = Math.min(50, now - last) / 16.7; last = now;
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.32)'; g.fillRect(0, 0, W, H);
+        if (t < FLY) { const v = t / FLY, e = .5 - Math.cos(v * Math.PI) / 2, u = 1 - e; // the fireball on its arc, shedding sparks
+          const x = u * u * x0 + 2 * u * e * mx + e * e * x1, y = u * u * y0 + 2 * u * e * my + e * e * y1;
+          for (let k = 0; k < 7; k++) add(x + (Math.random() - .5) * 6, y + (Math.random() - .5) * 6, (Math.random() - .5) * 1.2, (Math.random() - .5) * 1.2 - .4, 18 + Math.random() * 20, 5 + Math.random() * 7, true);
+        } else if (!landed) { landed = true; appear();
+          for (let k = 0; k < 90; k++) { const a = Math.random() * 6.28, s = 2 + Math.random() * 5; add(x1, y1, Math.cos(a) * s, Math.sin(a) * s * .8 - 1, 25 + Math.random() * 30, 3 + Math.random() * 4, Math.random() < .4); } }
+        if (landed && t < FLY + 1500 && pen) { const p = pen.getBoundingClientRect(); // flames lick along the burning edge
+          for (let k = 0; k < 6; k++) add(p.left - L + Math.random() * p.width, p.top - T, (Math.random() - .5) * .8, -1 - Math.random() * 2.2, 20 + Math.random() * 25, 4 + Math.random() * 6, Math.random() < .5); }
+        if (landed && t > FLY + 1500 && t < END - 900 && Math.random() < .5) add(x1 + (Math.random() - .5) * bw * .8, y1 + bh * .3 * Math.random(), (Math.random() - .5) * .5, -.6 - Math.random(), 40 + Math.random() * 30, 1.5 + Math.random() * 2, false); // a few embers drift up
+        g.globalCompositeOperation = 'lighter';
+        for (let i = F.length - 1; i >= 0; i--) { const p = F[i]; p.life -= dt; if (p.life <= 0) { F.splice(i, 1); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= .04 * dt; p.vx *= .98;
+          const k = p.life / p.max, r = p.size * (.4 + .6 * k), gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          gr.addColorStop(0, p.hot ? `rgba(255,245,210,${.9 * k})` : `rgba(255,200,110,${.8 * k})`); gr.addColorStop(.35, `rgba(255,${120 + 60 * k | 0},30,${.55 * k})`); gr.addColorStop(1, 'rgba(120,20,0,0)');
+          g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, r, 0, 6.29); g.fill(); }
+        if (t < END || F.length) requestAnimationFrame(frame); else c.remove(); };
+      requestAnimationFrame(frame); };
+    // start once the book is on screen and the section has finished fading in
+    let ready = false; const io = new IntersectionObserver(es => { if (!ready && es[0].isIntersecting) { ready = true; io.disconnect(); setTimeout(go, 450); } }, { threshold: .5 });
+    io.observe(book);
+  }
+}

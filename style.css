@@ -541,3 +541,23 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 @keyframes bgleam{0%,45%{left:-60%}75%,100%{left:130%}}
 @keyframes bstar{0%,100%{transform:rotate(0) scale(.9);text-shadow:0 0 4px rgba(255,210,122,.4)}50%{transform:rotate(180deg) scale(1.2);text-shadow:0 0 12px #ffd27a,0 0 22px rgba(245,184,75,.6)}}
 @media (prefers-reduced-motion:reduce){.book .bopen,.book .bopen span,.book .bopen::after{animation:none!important}}
+/* the scholar apparates: dark smoke streaks in, coils round, and the figure condenses out of it */
+.reach-head.reveal .scholar img{clip-path:none;opacity:0}
+.reach-head .scholar i.pencil{display:none}
+.reach-head.reveal.in .scholar.appear img{animation:burnin 1.5s cubic-bezier(.25,.6,.35,1) forwards}
+.reach-head .scholar.appear i.pencil{display:block;left:6%;right:6%;height:3px;background:linear-gradient(90deg,transparent,#ffb347 20%,#fff1c4 50%,#ffb347 80%,transparent);box-shadow:0 0 16px 5px rgba(255,140,40,.75),0 0 40px 12px rgba(255,90,20,.35);animation:flamefront 1.5s cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes burnin{0%{opacity:.85;clip-path:inset(100% 0 0 0);filter:invert(1) brightness(1.7) contrast(3.2) sepia(1) saturate(3.5) hue-rotate(-20deg)}70%{filter:invert(1) brightness(1.3) contrast(3.2) sepia(1) saturate(3) hue-rotate(-14deg)}100%{opacity:.85;clip-path:inset(0 0 0 0)}}
+@keyframes flamefront{0%{top:100%;opacity:1}88%{opacity:1}100%{top:0;opacity:0}}
+@keyframes apparate{
+  0%{opacity:0;transform:scale(1.12) translateY(6px);filter:invert(1) brightness(.8) contrast(3.2) sepia(1) saturate(2.4) hue-rotate(-8deg) blur(16px)}
+  35%{opacity:.5;transform:scale(.97);filter:invert(1) brightness(.6) contrast(3.2) sepia(1) saturate(1.2) hue-rotate(-8deg) blur(7px)}
+  48%{opacity:.18}
+  62%{opacity:.7;filter:invert(1) brightness(1.1) contrast(3.2) sepia(1) saturate(2.4) hue-rotate(-8deg) blur(2px)}
+  100%{opacity:.85;transform:none;filter:invert(1) brightness(.8) contrast(3.2) sepia(1) saturate(2.4) hue-rotate(-8deg) blur(0)}}
+.reach-head .scholar.appear .wand-tip{animation:tipon .5s ease-out 1.5s forwards,twinkle 2.6s ease-in-out 2s infinite}
+.reach-head canvas.smoke{position:absolute;pointer-events:none;z-index:5}
+#reach .book{z-index:2}
+@media (prefers-reduced-motion:reduce){.reach-head.reveal .scholar img{opacity:.85;animation:none}}
+.bopen{white-space:nowrap}
+@media (max-width:600px){.bopen{padding:9px 16px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.reach-head .scholar img{opacity:.85!important}.reach-head .wand-tip{opacity:1!important}}
