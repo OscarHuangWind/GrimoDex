@@ -68,7 +68,7 @@ function burst(el) { const r = el.getBoundingClientRect(); for (let i = 0; i < 9
 
 /* ---------- cast a spell ---------- */
 const SPELLS = [
-  { id: '73', video: 'media/t73-eval.mp4', tac: 'media/t73-tacmap.mp4', hand: 'IIWA7 + Sharpa', crop: [0, 0, 0.5, 0.5],
+  { id: '73', video: 'media/t73-eval.mp4', hand: 'IIWA7 + Sharpa', crop: [0, 0, 0.5, 0.5],
     cap: '',
     instr: 'Right hand and left hand in turn assemble the green, red, blue, yellow puzzle pieces onto the fixed white puzzle piece in the center of the table, forming a rectangle.',
     word: 'Reparo', label: 'Join two pieces, then push the pair in', mark: '✓',
