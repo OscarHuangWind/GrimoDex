@@ -587,7 +587,7 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .pathmap:hover .pm-img{opacity:.78}
 .pathmap .btn.jumpbtn{position:absolute;transform:translate(-50%,-50%);background:rgba(20,13,6,.9);white-space:nowrap}
 .pathmap .btn.jumpbtn:hover{transform:translate(-50%,-50%) scale(1.04)}
-.pathmap .pm-a{left:22.7%;top:30%}.pathmap .pm-b{left:72.7%;top:75%}
+.pathmap .pm-a{left:22.7%;top:30%}.pathmap .pm-b{left:72.7%;top:69%}
 @media (max-width:560px){.cta.pathmap{margin:26px 0 0}.pathmap .path-cap{font-size:14px;top:10%}.pathmap .path-cap::before,.pathmap .path-cap::after{width:24px}.pathmap .btn.jumpbtn{padding:7px 10px;font-size:12px;gap:4px}.pathmap .btn.jumpbtn .ji{font-size:13px}.pathmap .btn.pm-a,.pathmap .btn.pm-a:hover{left:4px;transform:translate(0,-50%)}}
 /* keep the hero content clear of the absolutely placed scroll hint (Replay intro overlapped it) */
 .hero-inner{padding-bottom:110px}
