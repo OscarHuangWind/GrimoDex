@@ -268,10 +268,10 @@ pickStep();
 
 /* ---------- hands ---------- */
 const HANDS = [
-  { name: 'Sharpa', emb: 'IIWA7 + Sharpa', arm: 'KUKA LBR iiwa 7, both arms', fingers: 5, clips: [['32', 'media/t32.mp4'], ['26', 'media/t26.mp4'], ['73', 'media/t73.mp4']] },
+  { name: 'Sharpa', emb: 'IIWA7 + Sharpa', arm: 'KUKA LBR iiwa 7, both arms', fingers: 5, clips: [['32', 'media/t32.mp4']] },
   { name: 'Shadow', emb: 'UR5 + Shadow', arm: 'Universal Robots UR5, both arms', fingers: 5, clips: [['76', 'media/t76.mp4'], ['43', 'media/t43.mp4']] },
   { name: 'Allegro', emb: 'Panda + Allegro', arm: 'Franka Panda, both arms', fingers: 4, clips: [['64', 'media/t64.mp4']] },
-  { name: 'Ability', emb: 'xArm7 + Ability', arm: 'UFACTORY xArm 7, both arms', fingers: 5, clips: [['79', 'media/t79.mp4'], ['03', 'media/t03.mp4']] },
+  { name: 'Ability', emb: 'xArm7 + Ability', arm: 'UFACTORY xArm 7, both arms', fingers: 5, clips: [['79', 'media/t79.mp4']] },
 ];
 const best = id => Math.max(...LBD.policies.filter(p => p.id !== 'grimocast' && p.tasks[id] != null).map(p => p.tasks[id]));
 $('#handTabs').innerHTML = HANDS.map((h, i) => `<button class="hand-tab" data-i="${i}"><img src="img/hand_${h.name.toLowerCase()}.jpg" alt="">${h.name}</button>`).join('')
@@ -351,8 +351,8 @@ function drawRobust() {
 
 /* ---------- gallery ---------- */
 const CLIPS = [
-  ['76', 't76', 'None'], ['12', 't12', 'None'], ['43', 't43', 'Inv.'], ['34', 't34', 'None'], ['26', 't26', 'Inv.'],
-  ['21', 't21', 'Inv.'], ['07', 't07', 'None'], ['42', 't42', 'Inv.'], ['60', 't60', 'None'], ['27', 't27', 'Equi.'], ['73', 't73', 'exploration'], ['64', 't64', 'None'], ['79', 't79', 'None'], ['03', 't03', 'None'], ['32', 't32', 'None'],
+  ['76', 't76', 'None'], ['12', 't12', 'None'], ['43', 't43', 'Inv.'], ['34', 't34', 'None'],
+  ['21', 't21', 'Inv.'], ['07', 't07', 'None'], ['42', 't42', 'Inv.'], ['60', 't60', 'None'], ['27', 't27', 'Equi.'], ['64', 't64', 'None'], ['79', 't79', 'None'], ['32', 't32', 'None'],
 ];
 const hands = ['All', ...new Set(CLIPS.map(c => TASK[c[0]].emb.split(' + ')[1]))];
 $('#galFilters').innerHTML = hands.map((h, i) => `<button class="${i ? '' : 'on'}" data-h="${h}">${h}</button>`).join('');
