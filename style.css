@@ -462,3 +462,69 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .rank-ribbon .laurel{font-size:15px;opacity:.8}.rank-ribbon .laurel.r{transform:scaleX(-1)}
 @media (max-width:1080px){.rank-badge{display:none}}
 @media (prefers-reduced-motion:reduce){.rank-ribbon{opacity:1!important}}
+
+/* the grimoire: opens, then a page per finding */
+.book{position:relative;margin:30px auto 8px;max-width:720px;aspect-ratio:3/2;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#1a120c}
+.book video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
+.bpage{position:absolute;z-index:2;top:14%;bottom:14%;color:#2b1a0e;display:flex;flex-direction:column;justify-content:center;gap:5%}
+.bpage.left{left:24.5%;right:52%}
+.bpage.right{left:53%;right:23%;text-align:center;align-items:center}
+.bpage .w,.bpage .w2,.bpage .w3,.bpage .bn{opacity:0;clip-path:inset(0 100% 0 0)}
+.book.written .bpage .bn{animation:inkin .6s .1s forwards}
+.book.written .bpage .w{animation:inkin 1.1s .25s forwards}
+.book.written .bpage .w2{animation:inkin 1.1s 1s forwards}
+.book.written .bpage .w3{animation:inkin .6s 1.8s forwards}
+@keyframes inkin{to{opacity:1;clip-path:inset(0 0 0 0)}}
+.bpage .bn{font:600 clamp(8px,1vw,11.5px) Inter;letter-spacing:.2em;text-transform:uppercase;color:#7c3f14}
+.bpage h3{font-family:Cinzel,serif;font-weight:600;font-size:clamp(12px,1.75vw,21px);line-height:1.3;margin:0;color:#2b1a0e}
+.bnote{font-family:Caveat,cursive;font-size:clamp(12px,1.65vw,20px);line-height:1.15;margin:0}
+.bnote s{display:block;color:#6e5a46;text-decoration-color:#9c2f18}
+.bnote span{display:block;color:#9c2f18}
+.bnum{font-family:Cinzel,serif;font-size:clamp(20px,3.6vw,44px);color:#2b1a0e;line-height:1.05}
+.bnum small{font-size:.45em;color:#6e5a46}
+.bpage.right p{margin:0;font-size:clamp(10px,1.25vw,14.5px);line-height:1.45;color:#3d2817}
+.bpage .bturn{font-family:Caveat,cursive;font-size:clamp(13px,1.6vw,19px)!important;color:#9c2f18!important}
+.bpage.right a{font:600 clamp(9px,1.1vw,12.5px) Inter;color:#7c3f14;text-decoration:none;border-bottom:1px solid currentColor}
+.bnav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,184,75,.6);background:rgba(15,10,6,.65);color:var(--gold);font-size:26px;line-height:1;cursor:pointer}
+.bnav.prev{left:1.5%}.bnav.next{right:1.5%}
+.bnav:disabled{opacity:.25;cursor:default}
+.bdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.bdots button{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:5px 14px;font:600 12px Inter;cursor:pointer}
+.bdots button.on{color:#1a1206;background:var(--gold);border-color:var(--gold)}
+@media (max-width:640px){.bnav{width:30px;height:30px;font-size:18px}.bpage .bnote,.bpage.right p{display:none}}
+@media (prefers-reduced-motion:reduce){.bpage .w,.bpage .w2,.bpage .w3,.bpage .bn{opacity:1;clip-path:none}}
+
+/* grimoire: one antique hand for every word on the page */
+.bpage,.bpage p,.bpage a,.bpage .bn{font-family:"IM Fell English",serif!important;letter-spacing:0!important;text-transform:none!important}
+.bpage .bn{font-style:italic;font-size:clamp(10px,1.2vw,14px)!important;color:#7c3f14}
+.bpage h3{font-family:"IM Fell English SC",serif!important;font-weight:400!important;font-size:clamp(13px,1.9vw,23px)!important;line-height:1.25}
+.bnote,.bnote s,.bnote span,.bpage .bturn{font-family:"Pinyon Script",cursive!important;font-size:clamp(14px,1.9vw,23px)!important;line-height:1.15}
+.bnum{font-family:"IM Fell English",serif!important;font-weight:400!important}
+.bnum small{font-style:italic}
+.bpage.right p{font-style:italic;font-size:clamp(10.5px,1.3vw,15px)!important}
+.bpage.right a{font-style:italic;font-size:clamp(11px,1.25vw,14.5px)!important;font-weight:400!important}
+.bopen{position:absolute;z-index:4;left:69%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:12px 24px;border-radius:99px;border:1px solid rgba(245,184,75,.7);background:rgba(20,12,6,.72);color:#f3d9a4;font:italic clamp(15px,1.8vw,21px) "IM Fell English",serif;cursor:pointer;box-shadow:0 0 30px rgba(245,184,75,.35);animation:bglow 2.4s ease-in-out infinite;transition:opacity .4s}
+.bopen span{color:var(--gold)}
+.book.opened .bopen{opacity:0;pointer-events:none}
+.book:not(.opened) .bnav.prev{display:none}
+@keyframes bglow{50%{box-shadow:0 0 48px rgba(245,184,75,.6)}}
+
+.bpage .bspell{margin:0;font-family:"Pinyon Script",cursive!important;font-size:clamp(16px,2.3vw,28px);color:#7a1f12;line-height:1.05;text-shadow:0 0 10px rgba(214,120,40,.25)}
+.bpage .bspell i{display:block;font-family:"IM Fell English",serif;font-size:clamp(9px,1.05vw,12.5px);color:#6e5a46;margin-top:2px}
+.bpage.right p.bspell{font-family:"Pinyon Script",cursive!important;font-style:normal!important;font-size:clamp(18px,2.5vw,30px)!important;color:#7a1f12!important;line-height:1.05}
+.bpage.right p.bspell i{font-size:clamp(10px,1.1vw,13px)}
+
+.bdots{margin-bottom:10px}
+.book video{object-fit:cover}
+/* the smaller book: type scales with the book, not the window */
+.book{container-type:inline-size}
+.book .bpage{gap:3.2cqw}
+.book .bpage .bn{font-size:1.55cqw!important}
+.book .bpage h3{font-size:2.35cqw!important}
+.book .bnote,.book .bnote s,.book .bnote span{font-size:2.2cqw!important}
+.book .bnum{font-size:4.6cqw!important}
+.book .bpage.right p{font-size:1.65cqw!important}
+.book .bpage.right p.bspell{font-size:3cqw!important}
+.book .bpage.right p.bspell i{font-size:1.45cqw}
+.book .bpage.right a{font-size:1.6cqw!important}
+.book .bpage .bturn{font-size:2.3cqw!important}

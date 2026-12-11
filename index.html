@@ -10,8 +10,8 @@
 <meta property="og:description" content="No demonstrations. No model at test time. 80.3% success on all 26 Bench2Dex tasks, #1 on the leaderboard.">
 <meta property="og:image" content="img/framework-v73.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612111600">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612111703">
 </head>
 <body class="intro">
 <div id="intro" aria-hidden="true"><canvas></canvas><button class="intro-skip" type="button">Skip intro</button></div>
@@ -20,8 +20,8 @@
 <nav id="nav">
   <a class="brand" href="#top"><span class="brand-mark">✦</span> GrimoDex</a><a class="rank-badge" href="https://bench2dex.github.io/Bench2Dex-Leaderboard/" target="_blank" rel="noopener" title="Ranked #1 on the Bench2Dex leaderboard"><b>#1</b> @ Bench2Dex</a><a class="org" href="https://www.sharpa.com/" target="_blank" rel="noopener" aria-label="Sharpa website"><img src="img/sharpa.png" alt="Sharpa"></a>
   <div class="links">
-    <a href="#cast">Cast a spell</a>
     <a href="#reach">Insights</a>
+    <a href="#cast">Cast a spell</a>
     <a href="#how">How it works</a>
     <a href="#hands">Hands</a>
     <a href="#results">Results</a>
@@ -73,47 +73,6 @@
   </div>
 </section>
 
-<!-- 3. CAST A SPELL -->
-<section id="cast" class="section">
-  <div class="sec-head reveal">
-    <p class="kicker">Interactive</p>
-    <h2>Say the incantation. Watch the cast.</h2>
-    <p class="sub">Pick a task instruction. Replay how the agent explored it, the program it left behind, and that program running.</p>
-  </div>
-  <div class="spells" id="spellPicker"></div>
-  <div class="variants" id="variants" hidden></div>
-  <div class="altar reveal">
-    <div class="altar-left">
-      <div class="stages" id="stages">
-        <span data-s="0">Incantation</span><i></i><span data-s="1">Exploration</span><i></i><span data-s="2">Program</span><i></i><span data-s="3">Cast</span>
-      </div>
-      <div class="term" id="term">
-        <div class="term-bar"><span></span><span></span><span></span><em id="termTitle">explorer</em></div>
-        <div class="term-body" id="termBody"></div>
-      </div>
-      <div class="code" id="code">
-        <div class="term-bar"><span></span><span></span><span></span><em>controller.py · simplified excerpt</em></div>
-        <pre id="codeBody"></pre>
-      </div>
-    </div>
-    <div class="altar-right">
-      <div class="stage-video" id="stageVideo">
-        <video id="castVideo" muted playsinline preload="metadata"></video>
-        <div class="circle" id="circle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/><path d="M100 8 L180 146 L20 146 Z"/><path d="M100 192 L20 54 L180 54 Z"/></svg></div>
-        <div class="video-wait" id="videoWait">the program will run here</div>
-      </div>
-      <div class="tac" id="tacPanel" hidden>
-        <div class="tac-head"><b>Visuo-tactile map</b></div>
-        <div class="tac-body"><div class="tac-rows"><span>Right</span><span>Left</span></div><div class="tac-box"><div class="tac-cols"><span>Thumb</span><span>Index</span><span>Middle</span><span>Ring</span><span>Little</span></div><video id="tacVideo" muted playsinline preload="auto"></video></div></div>
-        <div class="tac-scale"><span>no contact</span><i></i><span>deepest press</span></div>
-      </div>
-      <p class="fine" id="vcap" style="margin:8px 0 0"></p>
-      <div class="spell-stats" id="spellStats"></div>
-      <div class="spell-ctl"><button id="skipBtn" class="btn small">Skip to cast ⏭</button><button id="replayBtn" class="btn small ghost">Replay ↺</button></div>
-    </div>
-  </div>
-</section>
-
 <!-- 4b. WHAT DECIDES THE REACH: the paper's four hypotheses -->
 <section id="reach" class="section">
   <div class="sec-head reveal reach-head">
@@ -122,10 +81,19 @@
     <h2>Notes from the Margins</h2>
     <p class="sub"><em>Four key insights from the agents' exploration records.</em> Why does code-as-policy succeed on some tasks and stall on others? We trace each result back to the trials and revisions that shaped the program, and state what we found as four key insights.</p>
   </div>
+  <div class="book" id="book">
+    <video id="bookVid" muted playsinline preload="none" poster="img/grimoire-cover.jpg"></video>
+    <div class="bpage left" id="bLeft"></div>
+    <div class="bpage right" id="bRight"></div>
+    <button class="bopen" id="bOpen" type="button"><span>✦</span>Open the grimoire</button>
+    <button class="bnav prev" id="bPrev" aria-label="Previous insight">‹</button>
+    <button class="bnav next" id="bNext" aria-label="Next insight">›</button>
+  </div>
+  <div class="bdots" id="bDots"></div>
   <div class="ins-grid">
 
     <article class="ins reveal" id="h1">
-      <header><span class="hn">I1</span><h3>Knowledge and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
+      <header><span class="hn">I1</span><h3>Physical priors and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
       <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, one development session with and one without the physical layer:</p>
       <div class="seg" id="h1Seg"><button class="on" data-k="1">With physical layer</button><button data-k="0">Without</button></div>
@@ -167,12 +135,54 @@
       <input type="range" id="h4Range" min="0" max="3" step="1" value="0" aria-label="Jigsaw timeline">
       <ol class="h4-steps" id="h4Steps"></ol>
       <svg id="h4Chart" viewBox="0 0 400 150" aria-hidden="true"></svg>
-      <p class="fine">Exploration success by session, then the official success rate on Jigsaw Puzzle Assembly; best other method 9.0%. <a href="#cast" id="h4Cast">Cast the jigsaw spells ↑</a></p>
+      <p class="fine">Exploration success by session, then the official success rate on Jigsaw Puzzle Assembly; best other method 9.0%. <a href="#cast" id="h4Cast">Cast the jigsaw spells ↓</a></p>
     </article>
 
   </div>
   <p class="fine">Evidence from the development records, as given in the paper. All in the Bench2Dex simulator.</p>
 </section>
+
+<!-- 3. CAST A SPELL -->
+<section id="cast" class="section">
+  <div class="sec-head reveal">
+    <p class="kicker">Interactive</p>
+    <h2>Say the incantation. Watch the cast.</h2>
+    <p class="sub">Pick a task instruction. Replay how the agent explored it, the program it left behind, and that program running.</p>
+  </div>
+  <div class="spells" id="spellPicker"></div>
+  <div class="variants" id="variants" hidden></div>
+  <div class="altar reveal">
+    <div class="altar-left">
+      <div class="stages" id="stages">
+        <span data-s="0">Incantation</span><i></i><span data-s="1">Exploration</span><i></i><span data-s="2">Program</span><i></i><span data-s="3">Cast</span>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar"><span></span><span></span><span></span><em id="termTitle">explorer</em></div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+      <div class="code" id="code">
+        <div class="term-bar"><span></span><span></span><span></span><em>controller.py · simplified excerpt</em></div>
+        <pre id="codeBody"></pre>
+      </div>
+    </div>
+    <div class="altar-right">
+      <div class="stage-video" id="stageVideo">
+        <video id="castVideo" muted playsinline preload="metadata"></video>
+        <div class="circle" id="circle"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/><path d="M100 8 L180 146 L20 146 Z"/><path d="M100 192 L20 54 L180 54 Z"/></svg></div>
+        <div class="video-wait" id="videoWait">the program will run here</div>
+      </div>
+      <div class="tac" id="tacPanel" hidden>
+        <div class="tac-head"><b>Visuo-tactile map</b></div>
+        <div class="tac-body"><div class="tac-rows"><span>Right</span><span>Left</span></div><div class="tac-box"><div class="tac-cols"><span>Thumb</span><span>Index</span><span>Middle</span><span>Ring</span><span>Little</span></div><video id="tacVideo" muted playsinline preload="auto"></video></div></div>
+        <div class="tac-scale"><span>no contact</span><i></i><span>deepest press</span></div>
+      </div>
+      <p class="fine" id="vcap" style="margin:8px 0 0"></p>
+      <div class="spell-stats" id="spellStats"></div>
+      <div class="spell-ctl"><button id="skipBtn" class="btn small">Skip to cast ⏭</button><button id="replayBtn" class="btn small ghost">Replay ↺</button></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- 4. HOW IT WORKS -->
 <section id="how" class="section">
@@ -274,8 +284,8 @@
 
 <div class="lightbox" id="lightbox"><video id="lbVideo" controls playsinline></video><p id="lbCap"></p><button id="lbClose">✕</button></div>
 
-<script src="data.js?v=202612111600"></script>
-<script src="intro.js?v=202612111600"></script>
-<script src="app.js?v=202612111600"></script>
+<script src="data.js?v=202612111703"></script>
+<script src="intro.js?v=202612111703"></script>
+<script src="app.js?v=202612111703"></script>
 </body>
 </html>

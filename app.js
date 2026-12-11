@@ -487,3 +487,58 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
     if (v.paused !== tv.paused) v.paused ? tv.pause() : tv.play().catch(() => {}); };
   ['play', 'pause', 'seeked', 'timeupdate', 'ended'].forEach(e => v.addEventListener(e, sync));
 }
+
+/* ---------- the grimoire: it opens, then turns a page per finding ---------- */
+{
+  const P = [
+    { title: true },
+    { n: 'I1', sp: 'Transfero Peritiam', gl: 'carry the craft, not the grip', t: 'Physical priors and tooling transfer across hands; grasps are re-explored per hand.',
+      old: 'a grip that works on one hand works on any hand', nu: 'keep the physical priors and the tools, re-explore the grip',
+      num: '32/32 <small>vs</small> 18/32', what: 'development successes on Citrus Plate Loading with and without the physical priors' },
+    { n: 'I2', sp: 'Onus Partior', gl: 'let the load be shared', t: 'Grasp stability depends on the load path; verification needs touch and knowledge of the hand.',
+      old: 'touch says it is held', nu: 'thumb alone? it slips. share the load, or rest it on joint limits',
+      num: '9 <small>of</small> 11', what: 'hammer grips that slipped when the thumb alone carried the load, against 1 of 8 when the ring finger shared it. The programs also brace fingers at their joint limits, so the load rests on the limits rather than on position control.' },
+    { n: 'I3', sp: 'Mensa Portat', gl: 'the table shall bear it', t: 'Environmental contact reduces reliance on a secure grasp.',
+      old: 'grip it tight and carry it', nu: 'let the hinge or the table carry it',
+      num: '12 <small>tasks</small>', what: 'in which the programs push, drag or hook objects while a hinge or the table bears their weight' },
+    { n: 'I4', sp: 'Dubita Priora', gl: 'doubt what you assumed', t: 'Exploration can stall on untested priors.',
+      old: 'hold the piece while it goes in', nu: 'let go, push it in with the fingertips',
+      num: '0/54 <small>→</small> 52.5%', what: 'jigsaw exploration episodes under one wrong prior, then the success rate after a one-sentence hint (best other method 9.0%)' },
+  ];
+  const REST = [4.2, 10.6, 16.6, 22.6, 28.6], TURN = [8.0, 14.0, 20.0, 26.0];
+  const v = $('#bookVid'), L = $('#bLeft'), R = $('#bRight'), book = $('#book'), dots = $('#bDots');
+  let k = -1, busy = false;
+  dots.innerHTML = P.map((p, i) => `<button data-i="${i}">${p.title ? '✦' : p.n}</button>`).join('');
+  const fill = () => {
+    const p = P[k];
+    if (p.title) {
+      L.innerHTML = `<span class="bn">GrimoDex</span><h3 class="w">Notes from the Margins</h3><p class="bnote w2"><span>what the agents' exploration records taught us</span></p>`;
+      R.innerHTML = `<p class="w">Why does code-as-policy succeed on some tasks and stall on others? We traced each result back to the trials and revisions that shaped the program.</p><p class="bturn w2">turn the page ›</p>`;
+    } else {
+      L.innerHTML = `<span class="bn">Insight ${p.n.slice(1)} of 4</span><h3 class="w">${p.t}</h3>
+        <p class="bnote w2"><s>${p.old}</s><span>${p.nu}</span></p>`;
+      R.innerHTML = `<p class="bspell w">✦ ${p.sp} ✦<i>${p.gl}</i></p><b class="bnum w">${p.num}</b><p class="w2">${p.what}</p><a class="w3" href="#h${k}">Read the evidence ↓</a>`;
+    }
+    dots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === k));
+    $('#bPrev').disabled = k <= 0; $('#bNext').disabled = k === P.length - 1;
+    book.classList.add('written');
+  };
+  const playTo = (from, to, done) => {
+    v.currentTime = from; v.playbackRate = 1.4;
+    const tick = () => { if (v.currentTime >= to || v.ended) { v.pause(); done(); } else requestAnimationFrame(tick); };
+    v.play().then(() => requestAnimationFrame(tick)).catch(() => { v.currentTime = to; done(); });
+  };
+  const go = (to) => {
+    if (busy || to === k || to < 0 || to >= P.length) return;
+    busy = true; book.classList.remove('written');
+    const land = () => { k = to; fill(); busy = false; };
+    if (to === k + 1 && k >= 0) setTimeout(() => playTo(TURN[k], REST[to], land), 250);
+    else setTimeout(() => { v.currentTime = REST[to]; land(); }, 300);
+  };
+  const load = () => { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = 'media/grimoire-1920.mp4'; v.load(); } };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '900px 0px' }).observe(book);
+  const open = () => { busy = true; load(); playTo(1.15, REST[0], () => { k = 0; fill(); busy = false; }); };
+  $('#bOpen').onclick = () => { if (k < 0 && !busy) { book.classList.add('opened'); open(); } };
+  $('#bNext').onclick = () => k < 0 ? $('#bOpen').click() : go(k + 1); $('#bPrev').onclick = () => go(k - 1);
+  dots.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (k < 0) $('#bOpen').click(); else go(+b.dataset.i); };
+}
