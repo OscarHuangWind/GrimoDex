@@ -596,3 +596,9 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .pathmap .hi-a{-webkit-mask-image:radial-gradient(ellipse 17% 44% at 24% 31%,#000 55%,transparent);mask-image:radial-gradient(ellipse 17% 44% at 24% 31%,#000 55%,transparent)}
 .pathmap .hi-b{-webkit-mask-image:radial-gradient(ellipse 13% 32% at 72.5% 75%,#000 55%,transparent);mask-image:radial-gradient(ellipse 13% 32% at 72.5% 75%,#000 55%,transparent)}
 .pathmap:has(.pm-a:hover) .hi-a,.pathmap.lit-a .hi-a,.pathmap:has(.pm-b:hover) .hi-b,.pathmap.lit-b .hi-b{opacity:1}
+/* Cast a Spell icon: the user's carved wand, recoloured translucent gold */
+.ji .wand{display:block;width:24px;height:auto;margin:-10px -5px -10px -5px;transform:rotate(-24deg);filter:drop-shadow(0 0 1px #ffd58a) drop-shadow(0 0 4px rgba(255,205,120,.75))}
+.ji .booki{display:block;width:24px;height:auto;margin:-4px 0 -4px -12px;filter:drop-shadow(0 0 3px rgba(255,205,120,.6))}
+@media (max-width:560px){.ji .wand{width:16px;margin:-6px -2px -6px -4px}.ji .booki{width:19px;margin:-3px 0 -3px -7px}}
+
+
