@@ -593,5 +593,17 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
     // start once the book is on screen and the section has finished fading in
     let ready = false; const io = new IntersectionObserver(es => { if (!ready && es[0].isIntersecting) { ready = true; io.disconnect(); setTimeout(go, 450); } }, { threshold: .5 });
     io.observe(book);
+    // Browse the Grimoire replays the magic each time, once the smooth scroll has landed
+    let again = false;
+    document.querySelectorAll('a.jumpbtn[href="#reach"]').forEach(a => a.addEventListener('click', () => {
+      if (!ready || again) return; again = true;
+      box.classList.remove('appear');
+      setTimeout(() => { go(); again = false; }, 1100);
+    }));
   }
 }
+// pressing a path on the hero map lights its landmark for a moment (touch screens have no hover)
+document.querySelectorAll('.pathmap .jumpbtn').forEach(a => a.addEventListener('click', () => {
+  const m = a.closest('.pathmap'), k = a.classList.contains('pm-a') ? 'lit-a' : 'lit-b';
+  m.classList.add(k); setTimeout(() => m.classList.remove(k), 1600);
+}));
