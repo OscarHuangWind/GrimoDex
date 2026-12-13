@@ -605,3 +605,55 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 /* author names link to their pages; underline only on hover */
 .authors a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .authors a:hover{color:var(--gold);border-bottom-color:rgba(245,184,75,.6)}
+
+/* ablation cards: front = ablated, back = GrimoDex; the 64 dots follow the card */
+.abl-h{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.abls{display:flex;flex-direction:column;gap:12px}
+.abl{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center}
+.abl-card{perspective:800px;height:122px;padding:0;border:none;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.abl-in{position:relative;display:block;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.abl.g .abl-in{transform:rotateY(180deg)}
+.abl-s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between}
+.abl-s small{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.abl-s b{font-weight:500;font-size:13.5px;line-height:1.3}
+.abl-s em{font-style:normal;font:700 26px Cinzel,serif;font-variant-numeric:tabular-nums}
+.abl-s em i{font:400 13px Inter;color:var(--mute);margin-left:4px;font-style:normal}
+.abl-a b{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(236,127,34,.7)}
+.abl-a em{color:var(--dim)}
+.abl-g{transform:rotateY(180deg);border-color:rgba(245,184,75,.6);box-shadow:0 0 18px rgba(245,184,75,.12)}
+.abl-g em{color:var(--gold)}
+.abl-card:hover .abl-s{border-color:var(--gold)}
+.abl-grid{display:grid;grid-template-columns:repeat(16,minmax(0,13px));gap:4px}
+.abl-grid i{aspect-ratio:1;border-radius:50%;border:1.5px solid #3a3358;transition:background .5s,border-color .5s,box-shadow .5s}
+.abl-grid i[data-a="1"]{background:#8a83a3;border-color:#8a83a3}
+.abl.g .abl-grid i[data-a="1"]{background:none;border-color:#3a3358}
+.abl.g .abl-grid i[data-g="1"]{background:var(--gold);border-color:var(--gold)}
+.abl.g .abl-grid i[data-a="0"][data-g="1"]{box-shadow:0 0 8px rgba(245,184,75,.9);transition-delay:.35s}
+.abl.g .abl-grid i[data-a="1"][data-g="0"]{border-color:rgba(236,127,34,.8)}
+@media (max-width:560px){.abl{grid-template-columns:minmax(0,1fr)}}
+.abl.g .abl-grid i[data-a="1"][data-g="1"]{background:#9c7a3c;border-color:#9c7a3c}
+.abl-key{grid-column:2;font-size:11.5px;color:var(--mute);margin-top:-8px}
+@media (max-width:560px){.abl-key{grid-column:1}}
+.abls .abl + .abl .abl-key{display:none}
+/* the unturned card says so: a corner tag and a light sweep until it is turned */
+.abl-a{overflow:hidden;border-color:rgba(245,184,75,.45);animation:ablPulse 2.4s ease-in-out infinite}
+.abl-a::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,130,.22),transparent);transform:skewX(-18deg);animation:ablSweep 2.8s ease-in-out infinite;pointer-events:none}
+.abl-turn{position:absolute;top:8px;right:9px;font:600 11px Inter;color:#1a1206;background:var(--gold);border-radius:99px;padding:2px 8px;box-shadow:0 0 10px rgba(245,184,75,.7);animation:ablPulse 2.4s ease-in-out infinite}
+@keyframes ablSweep{0%{left:-60%}55%,100%{left:120%}}
+@keyframes ablPulse{0%,100%{box-shadow:0 0 0 rgba(245,184,75,0)}50%{box-shadow:0 0 14px rgba(245,184,75,.55)}}
+.abl.g .abl-a,.abl.g .abl-a::after,.abl.g .abl-turn{animation:none}
+.abl-a small{padding-right:58px}
+/* I2 holds three ablations: side by side, each card above its dots */
+.abls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.abls .abl{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.abls .abl-card{height:132px}
+.abls .abl-grid{grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+.abls .abl-grid i{border-width:1px}
+@media (max-width:560px){.abls{grid-template-columns:minmax(0,1fr)}}
+/* insights as full-width rows: the claim on the left, the evidence on the right */
+.ins-grid{grid-template-columns:minmax(0,1fr)}
+.ins{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 34px;align-items:start}
+.ins-txt,.ins-vis{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ins-txt .mini,.ins-txt .fine{margin-top:0}
+@media (max-width:860px){.ins{grid-template-columns:minmax(0,1fr)}}
+.hlw{color:var(--gold);background:#1d1930;padding:.1em .4em;border-radius:6px;white-space:nowrap}

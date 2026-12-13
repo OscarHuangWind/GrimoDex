@@ -123,7 +123,7 @@ const SPELLS = [
       ['cmd', 'perceive("hammer")  # measured from the cameras, no simulator state'],
       ['cmd', 'try: thumb carries the hammer, hook grip'],
       ['out', 'thumb joint lags its command by 0.21 to 0.36 rad under load'],
-      ['bad', 'the hammer slipped in 9 of 11 development episodes'],
+      ['bad', 'the hammer slipped in 9 of 11 episodes'],
       ['cmd', 'try: opposed fingers carry it, ring finger loaded'],
       ['ok', 'slipped in 1 of 13'],
       ['say', 'keep: check the hold from joint deflection before every strike'],
@@ -371,13 +371,6 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
 
 /* ---------- what decides the reach: the paper's four hypotheses ---------- */
 {
-  // H1: Citrus Plate Loading, 64 paired development episodes with and without the physical layer
-  const H1 = { 1: { dev: [63, 64] }, 0: { dev: [27, 64] } };
-  const drawH1 = k => { const d = H1[k];
-    $('#h1Bars').innerHTML = `<div class="hbar"><span>Development success</span><i><b style="width:${d.dev[0] / d.dev[1] * 100}%"></b></i><em>${d.dev[0]} / ${d.dev[1]}</em></div>
-      <p class="fine">The layer tells the agent which fingers oppose one another and how far they open. Over 64 paired episodes (4 generalization settings × 16 seeds), success drops by 56 points without it (exact McNemar p &lt; 0.001).</p>`; };
-  $$('#h1Seg button').forEach(b => b.onclick = () => { $$('#h1Seg button').forEach(x => x.classList.toggle('on', x === b)); drawH1(+b.dataset.k); });
-  drawH1(1);
 
   // H2: hammer task. Finger loads are joint lags (command - measured, rad) from two development episodes of the same scene
   // (none ep1004): before = batch 20261115T155434Z calls 207/225, after = 20261118T003333Z calls 266/290; thumb = thumb_2.
@@ -494,7 +487,7 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
     { title: true },
     { n: 'I1', sp: 'Transfero Peritiam', gl: 'carry the craft, not the grip', t: 'Physical priors and tooling transfer across hands; grasps are re-explored per hand.',
       old: 'a grip that works on one hand works on any hand', nu: 'keep the physical priors and the tools, re-explore the grip',
-      num: '63/64 <small>vs</small> 27/64', what: 'paired development successes on Citrus Plate Loading with and without the physical priors' },
+      num: '63/64 <small>vs</small> 27/64', what: 'paired successes on Citrus Plate Loading with and without the physical priors' },
     { n: 'I2', sp: 'Onus Partior', gl: 'let the load be shared', t: 'Grasp stability depends on the load path; verification needs touch and knowledge of the hand.',
       old: 'touch says it is held', nu: 'thumb alone? it slips. share the load, or rest it on joint limits',
       num: '9 <small>of</small> 11', what: 'hammer grips that slipped when the thumb alone carried the load, against 1 of 8 when the ring finger shared it. The programs also brace fingers at their joint limits, so the load rests on the limits rather than on position control.' },
@@ -607,3 +600,19 @@ document.querySelectorAll('.pathmap .jumpbtn').forEach(a => a.addEventListener('
   const m = a.closest('.pathmap'), k = a.classList.contains('pm-a') ? 'lit-a' : 'lit-b';
   m.classList.add(k); setTimeout(() => m.classList.remove(k), 1600);
 }));
+
+/* ---------- ablation cards: turn a card, the 64 paired episodes follow ---------- */
+{
+  // per episode: ablated outcome, then GrimoDex outcome (1 = success); 4 settings x 16 seeds, paired by seed
+  const AB = {"citrus": {"t": "Citrus plate", "a": "without the physical layer", "g": "with the physical layer", "b": "01011111110111111101010111011111011111110111110111110100110111011111010101110101011101010111010101010111010111010101110101110101"}, "hammer": {"t": "Hammer", "a": "thumb carries the hammer alone", "g": "ring finger shares the load", "b": "01010001010101010100010100010001010001010101010001010101010101000101010001000001000001010100000100010101010101010000000101000011"}, "canned": {"t": "Canned food", "a": "support fingers 3° off the joint limit", "g": "braced at the abduction limit", "b": "11011100010001110101110011011111111100111111011111110101010101001000011101011011110111111111110111111111111100110101111111010011"}, "wine": {"t": "Wine", "a": "no squeeze", "g": "squeeze before the pour", "b": "11111111111100101111010111111111111111111111110111110111111101111111110111110111111111010111111111111111111101111111110111111111"}, "lid": {"t": "Toilet lid", "a": "grasp the lid", "g": "flip it up from below with the fingertips", "b": "11111101111111111111001111010111111111110111011111110101011101111111110011110011110101111111010111111101111101111101001111110101"}, "jigsaw": {"t": "Jigsaw", "a": "before the hint: hold the piece while it goes in", "g": "after the hint: let go, push it in", "b": "00010101000000000000010100010100000000000101000100000001010100000000000000010000000000000101000101000000010001000001000001010000"}};
+  $$('.abl').forEach(el => {
+    const d = AB[el.dataset.k], n = d.b.length / 2, ab = [...Array(n)].map((_, i) => [+d.b[2 * i], +d.b[2 * i + 1]]);
+    const na = ab.filter(x => x[0]).length, ng = ab.filter(x => x[1]).length;
+    el.innerHTML = `<button class="abl-card" aria-pressed="false" aria-label="${d.t}: ablated ${na} of ${n}, GrimoDex ${ng} of ${n}. Turn the card"><span class="abl-in">
+        <span class="abl-s abl-a"><span class="abl-turn" aria-hidden="true">↻ turn</span><small>${d.t} · ablated</small><b>${d.a}</b><em>${na}<i>/ ${n}</i></em></span>
+        <span class="abl-s abl-g"><small>${d.t} · GrimoDex</small><b>${d.g}</b><em>${ng}<i>/ ${n}</i></em></span></span></button>
+      <div class="abl-grid" aria-hidden="true">${ab.map(x => `<i data-a="${x[0]}" data-g="${x[1]}"></i>`).join('')}</div>`;
+    const card = el.querySelector('.abl-card');
+    card.onclick = () => { const on = !el.classList.contains('g'); el.classList.toggle('g', on); card.setAttribute('aria-pressed', on); };
+  });
+}

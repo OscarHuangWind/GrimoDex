@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/framework-v73.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612131705">
+<link rel="stylesheet" href="style.css?v=202612132139">
 </head>
 <body class="intro">
 <div id="intro" aria-hidden="true"><canvas></canvas><button class="intro-skip" type="button">Skip intro</button></div>
@@ -21,7 +21,7 @@
   <a class="brand" href="#top"><span class="brand-mark">✦</span> GrimoDex</a><a class="rank-badge" href="https://bench2dex.github.io/Bench2Dex-Leaderboard/" target="_blank" rel="noopener" title="Ranked #1 on the Bench2Dex leaderboard"><b>#1</b> @ Bench2Dex</a><a class="org" href="https://www.sharpa.com/" target="_blank" rel="noopener" aria-label="Sharpa website"><img src="img/sharpa.png" alt="Sharpa"></a>
   <div class="links">
     <a href="#reach">Insights</a>
-    <a href="#cast">Cast a spell</a>
+    <a href="#cast">Cast a Dex Spell</a>
     <a href="#how">How it works</a>
     <a href="#hands">Hands</a>
     <a href="#results">Results</a>
@@ -52,7 +52,7 @@
       <img class="pm-img" src="img/path-map.png" alt="Engraved gold map with a castle and an arena" decoding="async">
       <img class="pm-hi hi-a" src="img/path-map.png" alt="" aria-hidden="true"><img class="pm-hi hi-b" src="img/path-map.png" alt="" aria-hidden="true">
       <a class="btn jumpbtn pm-a" href="#reach"><span class="ji"><img class="booki" src="img/book-gold.png" alt=""></span>Browse the Grimoire</a>
-      <a class="btn jumpbtn pm-b" href="#cast"><span class="ji"><img class="wand" src="img/wand-gold.png" alt=""></span>Cast a Spell</a>
+      <a class="btn jumpbtn pm-b" href="#cast"><span class="ji"><img class="wand" src="img/wand-gold.png" alt=""></span>Cast a Dex Spell</a>
     </div>
     <div class="stats">
       <div><b data-count="80.3" data-suffix="%">0</b><span>success rate,<br>all 26 tasks</span></div>
@@ -99,53 +99,72 @@
   <div class="ins-grid">
 
     <article class="ins reveal" id="h1">
+      <div class="ins-txt">
       <header><span class="hn">I1</span><h3>Physical priors and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
-      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, 64 paired development episodes with and without the physical layer:</p>
-      <div class="seg" id="h1Seg"><button class="on" data-k="1">With physical layer</button><button data-k="0">Without</button></div>
-      <div class="bars" id="h1Bars"></div>
+      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, 64 episodes paired by seed. Turn the card:</p>
+      </div>
+      <div class="ins-vis">      <div class="abl" data-k="citrus"></div>
       <ul class="carry">
         <li class="yes"><b>Carries over</b>a joint-triggered stop first developed for canned-food arrangement, later used on five other tasks, each with a different hand</li>
         <li class="yes"><b>Carries over</b>a handbook entry on measuring the table surface, put into practice on three tasks across three hands</li>
         <li class="no"><b>Re-explored</b>no grasp developed for one hand was reused on another</li>
       </ul>
+          </div>
     </article>
 
     <article class="ins reveal" id="h2">
+      <div class="ins-txt">
       <header><span class="hn">I2</span><h3>Grasp stability depends on the load path; verification needs touch and knowledge of the hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not touch says it is held, but thumb alone? it slips. share the load"><span class="old">touch says it is held</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">thumb alone? it slips. share the load</span></p>
-      <p>Under position control, whether a grasp holds depends on which joints carry the load, and touch alone cannot confirm it, so the programs check joints and hand geometry as well. Hammer task, one development evaluation, the same hook grasp:</p>
-      <div class="seg" id="h2Seg"><button class="on" data-k="0">Load on the thumb only</button><button data-k="1">Ring finger shares it</button></div>
+      <p>Under position control, whether a grasp holds depends on which joints carry the load, and touch alone cannot confirm it, so the programs check joints and hand geometry as well. Hammer task, one evaluation, the same hook grasp:</p>
+      <p class="fine">Joint lag: how far each finger sits short of its command. Every finger joint of this hand is the same spring, so a larger lag means the finger carries more load; it is not a measured force. One episode per grip, same scene.</p>
+      <p class="mini">After the explorer changed the thumb's pre-shape, <b>none of 215</b> grips in the final evaluation were thumb-loaded, and the hammer came loose in <b>4 of 192</b> episodes. Of the <b>nine</b> policies that verify a grasp by touch, <b>none</b> accepts fingertip contact alone: the jigsaw policy also rejects a grasp whose thumb-to-ring span is too narrow for the piece.</p>
+      </div>
+      <div class="ins-vis">      <div class="seg" id="h2Seg"><button class="on" data-k="0">Load on the thumb only</button><button data-k="1">Ring finger shares it</button></div>
       <div class="seg sm" id="h2When"><button class="on" data-w="lift">After the lift</button><button data-w="strike">After the strike</button></div>
       <div class="h2-body">
         <div><div class="fload" id="h2Load"></div><p class="fine" id="h2Note"></p></div>
         <div><div class="dots" id="h2Dots"></div><p class="big" id="h2Out"></p></div>
       </div>
-      <p class="fine">Joint lag: how far each finger sits short of its command. Every finger joint of this hand is the same spring, so a larger lag means the finger carries more load; it is not a measured force. One development episode per grip, same scene.</p>
-      <p class="mini">After the explorer changed the thumb's pre-shape, <b>none of 215</b> grips in the final evaluation were thumb-loaded, and the hammer came loose in <b>4 of 192</b> episodes. Of the <b>nine</b> policies that verify a grasp by touch, <b>none</b> accepts fingertip contact alone: the jigsaw policy also rejects a grasp whose thumb-to-ring span is too narrow for the piece.</p>
+      
+      
+    <p class="abl-h">Paired ablations, 64 episodes each. Turn a card:</p>
+      <div class="abls"><div class="abl" data-k="hammer"></div><div class="abl" data-k="canned"></div><div class="abl" data-k="wine"></div></div>
+          </div>
     </article>
 
     <article class="ins reveal" id="h3">
+      <div class="ins-txt">
       <header><span class="hn">I3</span><h3>Environmental contact reduces reliance on a secure grasp.</h3></header>
       <p class="mnote" aria-label="Margin note: not grip it tight and carry it, but let the hinge or the table carry it"><span class="old">grip it tight and carry it</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let the hinge or the table carry it</span></p>
       <p>A surface can bear an object's weight while it is repositioned and a hinge can fix its path, so the hand can defer the grasp or skip it altogether. Seen in at least twelve tasks; pick one:</p>
       <div class="h3-chips" id="h3Chips"></div>
-      <div class="h3-media" id="h3Media"><video muted loop playsinline preload="metadata"></video><span class="badge" id="h3Badge"></span></div>
+      </div>
+      <div class="ins-vis">            <div class="h3-media" id="h3Media"><video muted loop playsinline preload="metadata"></video><span class="badge" id="h3Badge"></span></div>
       <p class="fine" id="h3Cap"></p>
+      <p class="abl-h">And when the explorer is made to grasp instead:</p>
+      <div class="abl" data-k="lid"></div>
+                      </div>
     </article>
 
     <article class="ins reveal" id="h4">
+      <div class="ins-txt">
       <header><span class="hn">I4</span><h3>Exploration can stall on untested priors.</h3></header>
       <p class="mnote" aria-label="Margin note: not hold the piece while it goes in, but let go, push it in with the fingertips"><span class="old">hold the piece while it goes in</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">let go, push it in with the fingertips</span></p>
       <p>An untested assumption narrows what the agent tries. A brief hint can reopen the search, and the agent then finds a strategy the hint itself did not contain. Jigsaw assembly, drag through it:</p>
       <input type="range" id="h4Range" min="0" max="3" step="1" value="0" aria-label="Jigsaw timeline">
       <ol class="h4-steps" id="h4Steps"></ol>
-      <svg id="h4Chart" viewBox="0 0 400 150" aria-hidden="true"></svg>
+      </div>
+      <div class="ins-vis">                  <svg id="h4Chart" viewBox="0 0 400 150" aria-hidden="true"></svg>
       <p class="fine">Exploration success by session, then the official success rate on Jigsaw Puzzle Assembly; best other method 9.0%. <a href="#cast" id="h4Cast">Cast the jigsaw spells ↓</a></p>
+    <p class="abl-h">The policies before and after the hint, on the same 64 episodes:</p>
+      <div class="abl" data-k="jigsaw"></div>
+          </div>
     </article>
 
   </div>
-  <p class="fine">Evidence from the development records, as given in the paper. All in the Bench2Dex simulator.</p>
+  
 </section>
 
 <!-- 3. CAST A SPELL -->
@@ -205,12 +224,12 @@
       </div>
     </div>
     <div class="steps" id="steps">
-      <div class="step" data-r="706,0,708,592"><span class="tag">b</span><h3>Physical layer</h3><p>Five object-agnostic gestures, <code>open</code>, <code>power</code>, <code>pinch</code>, stop on contact and fingertip query, are defined once for all hands: they name no object and no finger. For each of 6 arms and 12 hands, the physical layer reads the robot model and works out which fingers oppose, how far they open, and where the fingertips and tactile pads sit. Together, they provide a common foundation for cross-embodiment manipulation.</p></div>
-      <div class="step" data-r="0,0,672,1302"><span class="tag">a</span><h3>Agentic exploration</h3><p>An explorer and its sub-explorers run trials in parallel simulator environments. They reach the simulator only through tool calls and the observations those calls return; an <b>information boundary</b> keeps the simulator's internals out of reach, so every program they write relies only on the robot's own observations, never on privileged object state.</p></div>
-      <div class="step" data-r="706,690,708,400"><span class="tag">c</span><h3>Primitive library</h3><p>Robot-agnostic tools for perception, collision-free planning and control. <code>choreography</code> lets two arms and two hands move together in one plan.</p></div>
-      <div class="step" data-r="706,1115,1358,187"><span class="tag">d</span><h3>Agentic distillation</h3><p>A lead, an implementer and a reviewer agent sort what explorers learned: task-specific skills stay with the task, general ones enter a shared handbook, reusable code joins the library.</p></div>
-      <div class="step" data-r="1448,0,616,382"><span class="tag">e</span><h3>Code as policy</h3><p>The result is a standalone Python policy file. Every line can be traced to what it inherited, what the agent discovered, and what it measures at run time.</p></div>
-      <div class="step" data-r="1448,405,616,688"><span class="tag">f</span><h3>Cross-embodiment</h3><p>Freeze, rehearse, evaluate: the same loop serves twelve arm–hand pairs. No agent and no trained policy at test time.</p></div>
+      <div class="step" data-r="706,0,708,592"><span class="tag">b</span><h3>Physical layer</h3><p>Five object-agnostic gestures, <code>open</code>, <code>power</code>, <code>pinch</code>, <code>stop on contact</code> and <code>fingertip query</code>, are defined once for all hands: they name no object and no finger. For each of 6 arms and 12 hands, the physical layer reads the robot model and works out which fingers oppose, how far they open, and where the fingertips and tactile pads sit. Together, they provide a common foundation for cross-embodiment manipulation.</p></div>
+      <div class="step" data-r="0,0,672,1302"><span class="tag">a</span><h3>Agentic exploration</h3><p>An explorer and its sub-explorers run trials in parallel simulator environments. They reach the simulator only through tool calls and the observations those calls return; an <span class="hlw">information boundary</span> keeps the simulator's internals out of reach, so every program they write relies only on the robot's own observations, never on privileged object state.</p></div>
+      <div class="step" data-r="706,690,708,400"><span class="tag">c</span><h3>Primitive library</h3><p><span class="hlw">Robot-agnostic tools</span> for perception, collision-free planning and control. <code>choreography</code> lets two arms and two hands move together in one plan.</p></div>
+      <div class="step" data-r="706,1115,1358,187"><span class="tag">d</span><h3>Agentic distillation</h3><p>A lead, an implementer and a reviewer agent sort what explorers learned: task-specific skills stay with the task, general ones enter a <span class="hlw">shared handbook</span>, reusable code joins the <span class="hlw">primitive library</span>.</p></div>
+      <div class="step" data-r="1448,0,616,382"><span class="tag">e</span><h3>Code as policy</h3><p>The result is a standalone <span class="hlw">Python policy file</span>. Every line can be traced to what it inherited, what the agent discovered, and what it measures at run time.</p></div>
+      <div class="step" data-r="1448,405,616,688"><span class="tag">f</span><h3>Cross-embodiment</h3><p>Freeze, rehearse, evaluate: the same loop serves <span class="hlw">twelve arm–hand pairs</span>. No agent and no trained policy at test time.</p></div>
     </div>
   </div>
 </section>
@@ -290,8 +309,8 @@
 
 <div class="lightbox" id="lightbox"><video id="lbVideo" controls playsinline></video><p id="lbCap"></p><button id="lbClose">✕</button></div>
 
-<script src="data.js?v=202612131705"></script>
-<script src="intro.js?v=202612131705"></script>
-<script src="app.js?v=202612131705"></script>
+<script src="data.js?v=202612132139"></script>
+<script src="intro.js?v=202612132139"></script>
+<script src="app.js?v=202612132139"></script>
 </body>
 </html>
