@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/framework-v73.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612120124">
+<link rel="stylesheet" href="style.css?v=202612131705">
 </head>
 <body class="intro">
 <div id="intro" aria-hidden="true"><canvas></canvas><button class="intro-skip" type="button">Skip intro</button></div>
@@ -101,7 +101,7 @@
     <article class="ins reveal" id="h1">
       <header><span class="hn">I1</span><h3>Physical priors and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
-      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, one development session with and one without the physical layer:</p>
+      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, 64 paired development episodes with and without the physical layer:</p>
       <div class="seg" id="h1Seg"><button class="on" data-k="1">With physical layer</button><button data-k="0">Without</button></div>
       <div class="bars" id="h1Bars"></div>
       <ul class="carry">
@@ -205,11 +205,11 @@
       </div>
     </div>
     <div class="steps" id="steps">
-      <div class="step" data-r="706,0,708,592"><span class="tag">b</span><h3>Physical layer</h3><p>For every one of 6 arms and 12 hands, facts read straight from the robot model: joint limits, which fingers oppose, how far they open, where the tactile pads are. Plus five gestures every hand shares: <code>open</code>, <code>power</code>, <code>pinch</code>, stop on contact, fingertip query.</p></div>
-      <div class="step" data-r="0,0,672,1302"><span class="tag">a</span><h3>Agentic exploration</h3><p>An explorer and its sub-explorers run trials in parallel simulator environments. An <b>information boundary</b> keeps them honest: RGB-D, touch and joint readings only, never the simulator's object poses. Each round they freeze a program and verify it.</p></div>
+      <div class="step" data-r="706,0,708,592"><span class="tag">b</span><h3>Physical layer</h3><p>Five object-agnostic gestures, <code>open</code>, <code>power</code>, <code>pinch</code>, stop on contact and fingertip query, are defined once for all hands: they name no object and no finger. For each of 6 arms and 12 hands, the physical layer reads the robot model and works out which fingers oppose, how far they open, and where the fingertips and tactile pads sit. Together, they provide a common foundation for cross-embodiment manipulation.</p></div>
+      <div class="step" data-r="0,0,672,1302"><span class="tag">a</span><h3>Agentic exploration</h3><p>An explorer and its sub-explorers run trials in parallel simulator environments. They reach the simulator only through tool calls and the observations those calls return; an <b>information boundary</b> keeps the simulator's internals out of reach, so every program they write relies only on the robot's own observations, never on privileged object state.</p></div>
       <div class="step" data-r="706,690,708,400"><span class="tag">c</span><h3>Primitive library</h3><p>Robot-agnostic tools for perception, collision-free planning and control. <code>choreography</code> lets two arms and two hands move together in one plan.</p></div>
       <div class="step" data-r="706,1115,1358,187"><span class="tag">d</span><h3>Agentic distillation</h3><p>A lead, an implementer and a reviewer agent sort what explorers learned: task-specific skills stay with the task, general ones enter a shared handbook, reusable code joins the library.</p></div>
-      <div class="step" data-r="1448,0,616,382"><span class="tag">e</span><h3>Code as policy</h3><p>The result is a standalone <code>controller.py</code>. Every line can be traced to what it inherited, what the agent discovered, and what it measures at run time.</p></div>
+      <div class="step" data-r="1448,0,616,382"><span class="tag">e</span><h3>Code as policy</h3><p>The result is a standalone Python policy file. Every line can be traced to what it inherited, what the agent discovered, and what it measures at run time.</p></div>
       <div class="step" data-r="1448,405,616,688"><span class="tag">f</span><h3>Cross-embodiment</h3><p>Freeze, rehearse, evaluate: the same loop serves twelve arm–hand pairs. No agent and no trained policy at test time.</p></div>
     </div>
   </div>
@@ -290,8 +290,8 @@
 
 <div class="lightbox" id="lightbox"><video id="lbVideo" controls playsinline></video><p id="lbCap"></p><button id="lbClose">✕</button></div>
 
-<script src="data.js?v=202612120124"></script>
-<script src="intro.js?v=202612120124"></script>
-<script src="app.js?v=202612120124"></script>
+<script src="data.js?v=202612131705"></script>
+<script src="intro.js?v=202612131705"></script>
+<script src="app.js?v=202612131705"></script>
 </body>
 </html>

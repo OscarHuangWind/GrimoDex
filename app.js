@@ -371,11 +371,11 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
 
 /* ---------- what decides the reach: the paper's four hypotheses ---------- */
 {
-  // H1: Citrus Plate Loading, two explorer runs with and without the physical layer
-  const H1 = { 1: { dev: [32, 32] }, 0: { dev: [18, 32] } };
+  // H1: Citrus Plate Loading, 64 paired development episodes with and without the physical layer
+  const H1 = { 1: { dev: [63, 64] }, 0: { dev: [27, 64] } };
   const drawH1 = k => { const d = H1[k];
     $('#h1Bars').innerHTML = `<div class="hbar"><span>Development success</span><i><b style="width:${d.dev[0] / d.dev[1] * 100}%"></b></i><em>${d.dev[0]} / ${d.dev[1]}</em></div>
-      <p class="fine">The layer tells the agent which fingers oppose one another and how far they open. With one session per condition, this suggests such facts can help guide exploration.</p>`; };
+      <p class="fine">The layer tells the agent which fingers oppose one another and how far they open. Over 64 paired episodes (4 generalization settings × 16 seeds), success drops by 56 points without it (exact McNemar p &lt; 0.001).</p>`; };
   $$('#h1Seg button').forEach(b => b.onclick = () => { $$('#h1Seg button').forEach(x => x.classList.toggle('on', x === b)); drawH1(+b.dataset.k); });
   drawH1(1);
 
@@ -494,7 +494,7 @@ addEventListener('keydown', e => e.key === 'Escape' && closeLB());
     { title: true },
     { n: 'I1', sp: 'Transfero Peritiam', gl: 'carry the craft, not the grip', t: 'Physical priors and tooling transfer across hands; grasps are re-explored per hand.',
       old: 'a grip that works on one hand works on any hand', nu: 'keep the physical priors and the tools, re-explore the grip',
-      num: '32/32 <small>vs</small> 18/32', what: 'development successes on Citrus Plate Loading with and without the physical priors' },
+      num: '63/64 <small>vs</small> 27/64', what: 'paired development successes on Citrus Plate Loading with and without the physical priors' },
     { n: 'I2', sp: 'Onus Partior', gl: 'let the load be shared', t: 'Grasp stability depends on the load path; verification needs touch and knowledge of the hand.',
       old: 'touch says it is held', nu: 'thumb alone? it slips. share the load, or rest it on joint limits',
       num: '9 <small>of</small> 11', what: 'hammer grips that slipped when the thumb alone carried the load, against 1 of 8 when the ring finger shared it. The programs also brace fingers at their joint limits, so the load rests on the limits rather than on position control.' },
