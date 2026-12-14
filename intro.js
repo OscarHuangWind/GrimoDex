@@ -9,7 +9,7 @@ function runIntro(box) { return new Promise(done => {
   try {
   try { history.scrollRestoration = 'manual'; } catch (e) {} scrollTo(0, 0);
   const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), book = new Image();
-  book.src = 'img/grimoire.png';
+  book.src = 'img/hero_robot.png';
   let W, H, dpr, B, hand = [], halo;
   const CODE = `def main(ctx): piece = ctx.perceive("red") lower_straight_down(piece) release() press_with_fingertips(piece)
 pair = ctx.perceive("blue","yellow") join_sideways(pair) push_in(pair) grasp(ladle, yaw_only=True) scoop(depth=0.04)
@@ -39,7 +39,7 @@ pinch(thumb, index) lift(0.12) rotate_wrist(deg=35) hold_still() place_over(bowl
     dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth || document.documentElement.clientWidth; H = innerHeight || document.documentElement.clientHeight;
     if (!W || !H) return;
     cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bw = Math.min(W * .62, 380); B = { w: bw, h: bw * 480 / 571, x: W / 2, y: H * .55 };
+    const bw = Math.min(W * .9, 620); B = { w: bw, h: bw * 620 / 1100, x: W / 2, y: H * .5 };
     const hh = Math.min(H * .62, W * 1.05), s = hh / 250, step = Math.max(5, hh / 56); let m = handMask(s);
     const ox = W / 2 - 100 * s, oy = H * .44 - 125 * s, pts = [], mc = m; m = mc.getContext('2d').getImageData(0, 0, mc.width, mc.height);
     halo = { c: mc, x: ox, y: oy };
@@ -66,7 +66,7 @@ pinch(thumb, index) lift(0.12) rotate_wrist(deg=35) hold_still() place_over(bowl
     const bookA = Math.min(1, t / .7) * (t < 3.4 ? 1 : Math.max(0, 1 - (t - 3.4) / .8));
     const bob = Math.sin(now / 600) * 6 + (1 - Math.min(1, t / .9)) * 40 + Math.max(0, t - 3.4) * 50;
     if (bookA > 0 && book.complete) {
-      const g = cx.createRadialGradient(B.x, B.y - B.h * .1 + bob, 0, B.x, B.y - B.h * .1 + bob, B.w * .9);
+      const g = cx.createRadialGradient(B.x - B.w * .16, B.y - B.h * .1 + bob, 0, B.x - B.w * .16, B.y - B.h * .1 + bob, B.w * .6);
       g.addColorStop(0, `rgba(255,214,130,${.55 * glowK})`); g.addColorStop(1, 'rgba(255,170,60,0)');
       cx.fillStyle = g; cx.fillRect(0, 0, W, H);
       cx.globalAlpha = bookA; cx.drawImage(book, B.x - B.w / 2, B.y - B.h / 2 + bob, B.w, B.h);
@@ -87,13 +87,13 @@ pinch(thumb, index) lift(0.12) rotate_wrist(deg=35) hold_still() place_over(bowl
     if (t > 4 && t < 6) { const k = Math.min(1, (t - 4) / .6) * Math.max(0, 1 - Math.max(0, t - 5.3) / .7);
       cx.save(); cx.globalAlpha = .22 * k; cx.filter = 'blur(10px)'; cx.drawImage(halo.c, halo.x, halo.y); cx.restore(); }
     // characters: spill from the pages, swirl, then settle into the hand
-    const ex = B.x, ey = B.y - B.h * .15 + bob;
+    const ex = B.x - B.w * .16, ey = B.y - B.h * .1 + bob;  // the open book in the robot's hand
     cx.globalCompositeOperation = 'lighter'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
     const out = t > 5.4 ? (t - 5.4) : 0;
     if (hand[0]) cx.font = `600 ${hand[0].fs}px "JetBrains Mono", monospace`;
     hand.forEach(p => {
       if (t < p.emit) return;
-      if (!p.born) { p.born = true; p.x = ex + rnd(-B.w * .3, B.w * .3); p.y = ey + rnd(-10, 10); const a = rnd(-Math.PI * .85, -Math.PI * .15), v = rnd(120, 320);
+      if (!p.born) { p.born = true; p.x = ex + rnd(-B.w * .12, B.w * .12); p.y = ey + rnd(-10, 10); const a = rnd(-Math.PI * .85, -Math.PI * .15), v = rnd(120, 320);
         p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v; }
       let a, x, y;
       if (t < p.conv) { p.vx += (-(p.y - H * .4) * .6 * p.sw) * dt; p.vy += ((p.x - W / 2) * .6 * p.sw - 40) * dt; p.vx *= .985; p.vy *= .985;
