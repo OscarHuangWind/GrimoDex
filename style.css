@@ -658,3 +658,6 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 @media (max-width:860px){.ins{grid-template-columns:minmax(0,1fr)}}
 .hlw{color:var(--gold);background:#1d1930;padding:.1em .4em;border-radius:6px;white-space:nowrap}
 .foot-book{width:min(320px,70vw);opacity:.9}
+.brand{display:inline-flex;align-items:center;gap:8px}
+.org{gap:8px}
+.org img.org-robot{height:34px;filter:none}
