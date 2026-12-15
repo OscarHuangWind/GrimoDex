@@ -661,3 +661,12 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .brand{display:inline-flex;align-items:center;gap:8px}
 .org{gap:8px}
 .org img.org-robot{height:34px;filter:none}
+/* the two questions: the hero's headline */
+.tag-main .q1,.tag-main .q2{display:block;font-family:Cinzel,serif;letter-spacing:.01em;line-height:1.22;text-wrap:balance}
+.tag-main .q1{font-weight:600;font-size:clamp(22px,3vw,36px);color:var(--ink);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.tag-main .q2{margin-top:6px;font-weight:800;font-size:clamp(26px,3.8vw,46px);background:linear-gradient(100deg,#ffe3a3 0%,#f5b84b 45%,#ec7f22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(245,184,75,.45))}
+.tagline .tag-sub{margin-top:16px}
+/* toned down: the questions stay under the title, not beside it */
+.tag-main .q1,.tag-main .q2{font-family:Inter,system-ui,sans-serif;letter-spacing:0;line-height:1.35}
+.tag-main .q1{font-weight:500;font-size:clamp(18px,2.2vw,25px)}
+.tag-main .q2{margin-top:2px;font-weight:700;font-size:clamp(18px,2.2vw,25px);filter:drop-shadow(0 0 10px rgba(245,184,75,.35))}
