@@ -673,3 +673,4 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 /* the first question runs as one wide line on desktop, wider than the gold one */
 .hero-inner{max-width:1160px}
 .tag-main .q1{text-wrap:wrap}
+.tag-main .rua{font-weight:700;background:linear-gradient(100deg,#ffe3a3 0%,#f5b84b 45%,#ec7f22 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
