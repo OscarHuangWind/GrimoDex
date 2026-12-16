@@ -8,10 +8,10 @@
 <meta name="description" content="GrimoDex: robot-use agents explore a simulator and write standalone programs for dexterous bimanual manipulation across 12 arm-hand configurations. #1 on Bench2Dex.">
 <meta property="og:title" content="GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?">
 <meta property="og:description" content="No demonstrations. No model at test time. 80.3% success on all 26 Bench2Dex tasks, #1 on the leaderboard.">
-<meta property="og:image" content="img/framework-v73.png">
+<meta property="og:image" content="img/framework-v74.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612170108">
+<link rel="stylesheet" href="style.css?v=202612170117">
 </head>
 <body class="intro">
 <div id="intro" aria-hidden="true"><canvas></canvas><button class="intro-skip" type="button">Skip intro</button></div>
@@ -38,7 +38,7 @@
     <img class="grimoire" src="img/grimoire.png" alt="">
     <a class="rank-ribbon" href="https://bench2dex.github.io/Bench2Dex-Leaderboard/" target="_blank" rel="noopener"><span class="laurel">❦</span><b>#1</b> on the Bench2Dex leaderboard<span class="laurel r">❦</span></a>
     <h1 class="title"><span class="t-grimo">Grimo</span><span class="t-cast">Dex</span><span class="wand-sweep"></span></h1>
-    <p class="tagline"><span class="tag-main"><span class="q1">How far can robot-use agents <span class="rua">(RUA)</span> reach in cross-embodiment<br class="q-br"> dexterous manipulation?</span><span class="q2">And what determines that reach?</span></span><span class="tag-sub">Study the physical facts. Practise through exploration. Leave behind a <em>spell</em>.</span></p>
+    <p class="tagline"><span class="tag-main"><span class="q1">How far can robot-use agents <span class="rua">(RUA)</span> reach in cross-embodiment<br class="q-br"> dexterous manipulation?</span><span class="q2">And what determines that reach?</span></span><span class="tag-sub">Study the physical knowledge. Practise through exploration. Leave behind a <em>spell</em>.</span></p>
     <p class="authors"><a href="https://oscarhuangwind.github.io/" target="_blank" rel="noopener">Oscar W. Huang<sup>1‡</sup></a><a href="https://leety09.github.io/" target="_blank" rel="noopener">Tianyu Li<sup>1,2</sup></a><a href="https://si-lhouette.github.io/" target="_blank" rel="noopener">Yuman Gao<sup>1</sup></a><a href="https://www.linkedin.com/in/daoyuan-zhu-10b212391/" target="_blank" rel="noopener">Daoyuan Zhu<sup>1,2</sup></a><a href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang<sup>2†</sup></a></p>
     <p class="affil"><sup>1</sup>Sharpa Robotics &nbsp;&nbsp; <sup>2</sup>Nanyang Technological University</p>
     <p class="roles">‡ Project lead &nbsp;&nbsp; † Corresponding author</p>
@@ -68,9 +68,9 @@
 <!-- 2. TL;DR -->
 <section id="tldr" class="section narrow reveal">
   <p class="kicker">The idea in one breath</p>
-  <h2>A spellbook for cross-embodiment dexterous manipulation</h2>
+  <h2>A spellbook for RUA</h2>
   <p class="lead">A grimoire holds spells someone worked out once so anyone can cast them later. GrimoDex gives RUA a
-    grimoire: <b>physical facts</b> about each embodiment, and the <b>primitives</b> to act on them. It lets them <b>practise through exploration</b> until a task works, and keeps the result
+    grimoire: <b>physical knowledge</b> about each embodiment, and the <b>primitives</b> to act on them. It lets them <b>practise through exploration</b> until a task works, and keeps the result
     as a <b>frozen program</b>. At test time there is no agent, no language model and no trained network: just the spell.</p>
   <div class="trio">
     <div class="card glow"><div class="ico">📖</div><h3>Read the grimoire</h3><p>Joint limits, opposable finger pairs, aperture ranges and a shared vocabulary of gestures, computed from each robot's model.</p></div>
@@ -102,7 +102,7 @@
       <div class="ins-txt">
       <header><span class="hn">I1</span><h3>Physical priors and tooling transfer across hands; grasps are re-explored per hand.</h3></header>
       <p class="mnote" aria-label="Margin note: not a grip that works on one hand works on any hand, but keep the tools, re-explore the grip"><span class="old">a grip that works on one hand works on any hand</span><svg class="arr" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 15 C 13 3, 28 3, 39 11"/><path d="M32 6 L39 11 L31 15"/></svg><span class="new">keep the tools, re-explore the grip</span></p>
-      <p>Physical facts are recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, 64 episodes paired by seed. Turn the card:</p>
+      <p>Physical knowledge is recomputed for each hand and tools learned on one task carry over to others, but no grasp found on one hand was reused on another. Citrus Plate Loading, 64 episodes paired by seed. Turn the card:</p>
       </div>
       <div class="ins-vis">      <div class="abl" data-k="citrus"></div>
       <ul class="carry">
@@ -218,7 +218,7 @@
   <div class="scrolly">
     <div class="sticky">
       <div class="fw" id="fw">
-        <img src="img/framework-v73.png" alt="GrimoDex framework">
+        <img src="img/framework-v74.png" alt="GrimoDex framework">
         <div class="hl" id="hl"></div>
         <div class="fw-label" id="fwLabel"></div>
       </div>
@@ -309,8 +309,8 @@
 
 <div class="lightbox" id="lightbox"><video id="lbVideo" controls playsinline></video><p id="lbCap"></p><button id="lbClose">✕</button></div>
 
-<script src="data.js?v=202612170108"></script>
-<script src="intro.js?v=202612170108"></script>
-<script src="app.js?v=202612170108"></script>
+<script src="data.js?v=202612170117"></script>
+<script src="intro.js?v=202612170117"></script>
+<script src="app.js?v=202612170117"></script>
 </body>
 </html>
