@@ -670,3 +670,6 @@ body.intro #nav,body.intro .scroll-hint,body.intro .sim-note{opacity:0;pointer-e
 .tag-main .q1,.tag-main .q2{font-family:Inter,system-ui,sans-serif;letter-spacing:0;line-height:1.35}
 .tag-main .q1{font-weight:500;font-size:clamp(18px,2.2vw,25px)}
 .tag-main .q2{margin-top:2px;font-weight:700;font-size:clamp(18px,2.2vw,25px);filter:drop-shadow(0 0 10px rgba(245,184,75,.35))}
+/* the first question runs as one wide line on desktop, wider than the gold one */
+.hero-inner{max-width:1160px}
+.tag-main .q1{text-wrap:wrap}
